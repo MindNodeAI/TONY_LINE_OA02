@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINE OA與生成式AI整合行銷課程簡報 (寵物產業 V3.0)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 定義顏色變數以便在樣式和 JS 中使用 */
+        :root {
+            --primary-dark: #1A1A1A;
+            --accent-blue: #00529B;
+            --accent-green: #16A34A;
+            --background-light: #FFFFFF;
+            --gray-light: #F4F4F9;
+            --gray-medium: #E5E7EB;
+            --gray-dark: #6B7280;
+            --warn-red: #D92D20;
+        }
+
+        body, html { 
+            scroll-behavior: smooth; 
+        }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--gray-light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* 自定義字重 */
+        .font-normal { font-weight: 400 !important; }
+        .font-bold { font-weight: 700 !important; }
+        .font-extrabold { font-weight: 900 !important; }
+
+        /* 確保文字顏色一致性 */
+        .text-gray-700 { color: var(--primary-dark) !important; font-weight: 400 !important; }
+        .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-lg { color: var(--primary-dark) !important; }
+        
+        /* 手風琴動畫效果 */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .accordion-content.open {
+            max-height: 2000px; /* 設置一個足夠大的值 */
+        }
+        
+        /* 頁籤內容顯示/隱藏 */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 主應用容器 -->
+    <div id="app-container" class="min-h-screen antialiased font-sans">
+        
+        <!-- 固定式導覽列 -->
+        <header id="main-header" class="sticky top-0 z-50 shadow-xl border-b-4" style="background-color: var(--primary-dark); border-color: var(--accent-blue);">
+            <nav class="max-w-7xl mx-auto flex items-center justify-between p-3">
+                <h1 class="text-lg sm:text-xl md:text-2xl font-bold text-white whitespace-nowrap">
+                    <span style="color: var(--accent-green);">寵物產業</span>
+                    <span class="hidden sm:inline"> LINE OA & AI 整合行銷</span>
+                </h1>
+                <div id="nav-buttons" class="flex flex-nowrap gap-2 md:gap-4 overflow-x-auto">
+                    <!-- 導覽按鈕將由 JS 動態生成 -->
+                </div>
+            </nav>
+        </header>
+
+        <!-- 主要內容區 -->
+        <main class="max-w-7xl mx-auto p-0 sm:p-6 md:p-8 pt-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-center mb-12 px-6" style="color: var(--primary-dark);">
+                <span style="color: var(--accent-blue);">寵物產業實戰</span> | LINE OA 與 生成式 AI 整合行銷課程
+            </h1>
+            
+            <!-- 各個模組區塊 -->
+            <div id="content-sections">
+                <!-- 內容將由 JS 動態載入 -->
+            </div>
+
+            <!-- 頁尾 -->
+            <footer class="mt-16 pt-8 border-t text-center text-gray-500 max-w-7xl mx-auto px-6" style="border-color: var(--gray-light);">
+                <p class="text-base font-normal" style="color: var(--primary-dark);">© 2025 TONY YANG 楊文澤 老師 | AI共創導師 | 中小企業數位轉型系列課程</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- 資料定義區 ---
+            // 將所有 React 的資料結構複製到這裡
+            const TONY_PHOTO_URL = 'https://i.postimg.cc/TPpkDFSq/TONY.jpg'; 
+            const MARKET_TREND_IMAGE = 'https://i.postimg.cc/6qQXQf4x/S-53690409.jpg'; 
+            const AI_TOOLBOX_IMAGE = 'https://i.postimg.cc/s2jzCjMf/AI.jpg';
+            const AI_HALLUCINATION_IMAGE = 'https://i.postimg.cc/d1T9Pqzr/AI.jpg';
+            const AI_IMAGE_GENERATION_INTRO_IMAGE = 'https://i.postimg.cc/K852ybns/image.jpg';
+            const IMAGE_GEN_BASIC_EXAMPLE = 'https://i.postimg.cc/XYPTWvrN/01.jpg';
+            const IMAGE_GEN_ADVANCED_EXAMPLE = 'https://i.postimg.cc/L4VwXDqF/02.jpg';
+            const AI_FIVE_QUADRANTS_IMAGE = 'https://i.postimg.cc/6qQXQf4x/S-53690409.jpg';
+            const CASE_STUDY_WANSHO_HERO_IMAGE = 'https://i.postimg.cc/FFGtGStr/01.png';
+            const CASE_STUDY_WANSHO_GRID_IMAGE = 'https://i.postimg.cc/rssffKW8/02.jpg';
+            const CASE_STUDY_WANSHO_EVOLUTION_IMAGE = 'https://i.postimg.cc/jSPZ3VWf/04.jpg';
+            const SECTOR_NAMES = { dog: "狗狗飼主", cat: "貓貓飼主", newbie: "新手飼主", senior: "高齡寵物" };
+
+            const courseData = {
+                sections: [ 
+                    { id: 'pre-course', name: '課前聚焦' }, 
+                    { id: 'intro', name: '講師介紹' }, 
+                    { id: 'copyright', name: '版權聲明' }, 
+                    { id: 'market-trend', name: '市場趨勢' }, 
+                    { id: 'line-oa', name: 'LINE OA 實戰' }, 
+                    { id: 'practice-lineoa', name: '實作演練' }, 
+                    { id: 'case-study', name: '深度案例' }, 
+                    { id: 'ai-toolbox', name: 'AI 工具箱' }, 
+                    { id: 'mindset', name: '策略心法' }, 
+                    { id: 'appendix', name: '附錄' } 
+                ],
+                // ... (將 React data 物件中的所有內容複製到這裡)
+                 preCourseQuestions: [
+                    { question: "如何判斷「自動化」和「人工互動」的黃金比例？", solution: "我們將導入「80/20 法則」與「溫度計模型」，讓您學會用自動化處理 80% 的例行公事，並將寶貴的人力，專注在 20% 最需要溫度與同理心的關鍵互動上。", guidance: "您將在【模組三】的「互動：24H 客服」單元中，找到具體的策略與判斷標準。" },
+                    { question: "如何運用 AI 進行有效行銷，並提升 LINE OA 的觸及率？", solution: "課程將揭示如何運用 AI 產出「高價值內容」，搭配 LINE OA 的「精準標籤」與「分眾溝通」，讓您的每一則訊息都送到對的人眼前，自然提升觸及率與互動率。", guidance: "這個核心策略將貫穿【模組二】的黃金法則、【模組三】的標籤與分眾心法，以及【模組四】的 AI 內容產製，層層遞進，完整解答。" },
+                    { question: "如何準確對 AI 下指令，並判斷其回覆的正確性？", solution: "您將學會 TONY 老師獨創的「結構化 Prompt 框架」，並建立「AI 是副駕，您才是主駕」的核心心態，透過最終的「人類專家審核」步驟，確保產出內容的專業與準確。", guidance: "我們將在【模組四：AI 賦能工具箱】中，花費大量篇幅深度解析這套保證有效的「Prompt 核心心法」。" },
+                    { question: "AI 自動化在行銷上有哪些潛在的風險或限制？", solution: "我們將深入探討 AI 的「四大風險」（失去溫度、資訊錯誤、客戶隱私、偏見），並提供明確的實戰守則，讓您在享受 AI 效率紅利的同時，也能完美避開潛在的陷阱。", guidance: "在【模組四】的結尾，我們特別為您準備了「AI 的雙面刃：風險與道德考量」單元，建立負責任的 AI 使用觀念。" },
+                    { question: "課程是否會分享真實的成功案例？", solution: "會！本課程的「全產業實戰 Playbook」就是答案。所有案例都來自真實的經營場景，涵蓋美容、用品、寄養、買賣到生命紀念，確保您學到的每一招，都是能落地執行的實戰策略。", guidance: "【模組三：LINE OA 實戰 Playbook】的每一個環節，都為您準備了橫跨五大產業的具體案例，保證貼近您的日常經營。" },
+                ],
+                bio: {
+                    name: "TONY YANG 楊文澤老師",
+                    position: "融合商業策略與前瞻科技的實戰家",
+                    experience: "擁有橫跨設計、行銷、商業、創業的 25 年+ 實戰資歷，並擔任上市公司發言人長達 14 年，深諳品牌溝通與市場策略的精髓。",
+                    philosophy: "深刻理解中小企業資源有限的痛點，致力於將複雜的 AI 科技轉化為「人人可用」的實戰框架，強調『技術是工具，商業思維才是核心』，真正賦能店家提升品牌價值與營運效率。",
+                    tags: ["25年+ 實戰顧問", "前上市發言人", "AI 賦能導師", "寵物產業數位轉型顧問"],
+                    detailedBio: [
+                        { id: 'current', title: '現職', icon: '💼', content: [ '龍華科技大學 數位行銷暨跨境商務系 講師', '智策慧品牌顧問有限公司 資深數位行銷科技顧問' ] },
+                        { id: 'education', title: '學歷', icon: '🎓', content: [ '台大 EMBA 商學組', '美國 Arizona State University (ASU) 互動式電腦多媒體設計', '北科大工業設計' ] },
+                        { id: 'experience', title: '經歷', icon: '🚀', content: [ '轉型創業：脈動心聯股份有限公司創辦人暨執行長', '宏碁集團建碁AOPEN(代碼:3046) 整合營銷處處長/全球品牌行銷總監 /企業發言人', '台灣數位看板多媒體聯盟(DSMA) 副會長', '第29屆亞太廣告年會-雲創台北，雲端數位體驗科技及場域數據行銷整合總規劃', '經濟部騰龍計畫，顧客參與式服務設計規劃，偕同計畫主持人', '台灣農產品生產追溯資訊系統及行銷推廣，計畫主持人', '基隆5G智慧街區多元美食導購推動計畫，偕同計畫主持人' ] },
+                        { id: 'teaching', title: '專家授課經歷', icon: '🧑‍🏫', content: [ 'CPC (中國生產力中心) 第34/35/36/40屆『經營管理顧問師班』講師', 'CPC (中國生產力中心) 培育中小企業成長創價能量 講師', '台大EMBA / 長榮EMBA 業師', '台北科技大學工業設計系 / 互動系 / 政大企管系/ 世新傳播管理系 / 企管系 業師', '2021MarTech行銷科技行銷長認證班 講師', '2021/ 2024 /2025 T大使與產業尖兵 講師', '第三屆/第四屆/第五屆/第六屆 MarTech行銷科技經理人培訓班講師', '2021/2022/2023 雲世代商圈數位轉型及永續經營 輔導顧問', '2025 新光人壽AI工具應用 企業內訓講師', '2025 經濟部中小企業暨新創署 – 中小微企業數位轉型計畫 講師' ] }
+                    ]
+                },
+                copyrightNotice: {
+                    title: "課程智慧財產權與應用說明",
+                    content: [ "本課程所有內容，包含但不限於獨創的框架、模型、策略與實戰案例，均為 TONY YANG 楊文澤老師累積超過 25 年實務經驗的智慧結晶，受相關智慧財產權法律保護。", "課程教材僅供報名學員個人學習、參考，並應用於自身經營的事業中。", "未經 TONY YANG 老師本人書面授權，嚴禁以任何形式進行重製、改作、散佈、公開傳輸，或用於商業教學、分享會等營利或非營利目的。感謝您的尊重與合作。" ]
+                },
+                petIndustryFocus: {
+                     painPoints: [
+                        { title: "在地肉搏戰：陷入「價格」與「專業」的雙重夾殺", description: "服務看似大同小異，新開店或連鎖店一促銷，客人就跑掉。難以突顯自家美容師的專業技術與對毛孩的愛心，只能被動地陷入價格戰。", solution: "透過 LINE OA 建立品牌護城河，用「價值」與「信任」取代價格戰。定期分享專業衛教內容，讓飼主知道您不只會剪毛，更是寵物健康的守門人。" },
+                        { title: "信任感薄弱：飼主只看評價，無法建立「長期醫病關係」", description: "新客人上門前只會滑 Google 評價，缺乏有效的溝通管道建立長期信任。美容過程對飼主是個黑盒子，容易因小誤會產生負評。", solution: "學習經營 LINE OA 私域流量，將一次性消費轉化為長期夥伴關係。在美容過程中，主動傳送照片或影片，讓飼主安心，將服務過程透明化。" },
+                        { title: "效率天花板：被「重複諮詢」與「預約管理」綁架", description: "老闆就是萬能管家。每天都在回覆「現在可以預約嗎？」、「某某美容多少錢？」，處理繁瑣的預約排程與提醒，耗費大量心力，無法思考如何提升服務品質。", solution: "導入 LINE 自動化與 AI 助理，將您從重複性諮詢與排程中解放，專注於提升美容技術與寵物照護等更有價值的核心工作。" },
+                        { title: "關係一次性：無法有效延伸「周邊商品」銷售", description: "許多店家有很好的選品（如零食、洗劑），但只會在客人來消費時順口一提，成交率低。客人回家後就忘了，白白錯失提升客單價的機會。", solution: "運用 LINE 建立您的「線上精品店」。透過圖文選單與精準的圖文訊息，在對的時機推薦適合毛孩的商品，創造額外營收。" },
+                        { title: "客訴處理痛點：缺乏「標準流程」，小誤會演變成大危機", description: "毛孩的任何小狀況都會牽動飼主最敏感的神經。若沒有標準化的溝通與處理流程，很容易從單純的客訴演變成網路負評，重創辛苦建立的商譽。", solution: "運用 LINE 建立標準化、一對一的客訴處理流程，將危機化為轉機，透過專業、有同理心的應對，反而能贏得飼主的尊重與信任。" }
+                    ],
+                    goldenRules: [
+                        { 
+                            title: "法則一：從『服務提供者』轉變為『寵物健康顧問』", 
+                            description: "停止將自己定位為單純的美容師或安親員，開始成為飼主最信賴的「寵物健康與行為顧問」。透過提供專業知識與主動關懷，建立不可取代的信任感。",
+                            actionPoints: [
+                                "<strong>建立專業內容：</strong> 定期分享「幼犬社會化的黃金時期」、「如何判斷貓咪壓力大」、「夏季寵物皮膚病預防」等知識型內容。",
+                                "<strong>主動服務提醒：</strong> 換季時，主動透過 LINE 提醒飼主「毛孩該換季護理囉！」，並附上專屬的皮膚SPA護理優惠。",
+                                "<strong>AI 賦能實踐：</strong> 使用 ChatGPT 腦力激盪 10 個飼主最焦慮的寵物行為問題，並生成專業且有同理心的 LINE 圖文訊息初稿。"
+                            ]
+                        },
+                        { 
+                            title: "法則二：從『無差別溝通』轉變為『品種客製化關懷』", 
+                            description: "放棄對所有飼主說同樣的話。善用 LINE OA 的標籤功能，對不同品種、年齡、需求的毛孩（如：貴賓犬、老貓、過敏兒）說他們需要知道的事，將每一次溝通都變成一次精準的價值傳遞。",
+                            actionPoints: [
+                                "<strong>精準客戶貼標：</strong> 為顧客貼上「品種:貴賓」、「需求:皮膚敏感」、「年齡:幼犬」等標籤。",
+                                "<strong>客製化訊息溝通：</strong> 對「貴賓犬」飼主，推送淚腺保養的技巧；對「皮膚敏感」的毛孩，推薦低敏洗劑與鮮食。",
+                                "<strong>AI 賦能實踐：</strong> 要求 AI 針對不同品種（如：柯基、布偶貓）的常見健康問題，撰寫不同語氣與訴求的關懷提醒文案。"
+                            ]
+                        },
+                        { 
+                            title: "法則三：從『憑感覺經營』轉變為『數據化決策』", 
+                            description: "別再猜測飼主喜歡什麼！學會解讀 LINE OA 後台數據，讓真實的顧客行為告訴您下一步該怎麼走，將行銷預算花在刀口上。",
+                            actionPoints: [
+                                "<strong>解讀關鍵指標：</strong> 每週檢查「開封率」、「點擊率」、「優惠券使用率」，找出最受歡迎的服務（是SPA還是潔牙？）與優惠方案。",
+                                "<strong>進行小規模測試 (A/B Test)：</strong> 在全面推播前，先針對「狗狗飼主」與「貓咪飼主」測試兩種不同的新品零食優惠券，看哪個客群反應好再加碼。",
+                                "<strong>AI 賦能實踐：</strong> 將後台數據（如：潔牙服務優惠券點擊率最高）告訴 AI，請它分析成功要素，並規劃下一波結合「口腔保健知識」的整合行銷活動。"
+                            ]
+                        }
+                    ]
+                },
+                linePlaybook: [
+                    { 
+                        id: 'attract', name: '1. 引流：好友招募', icon: '🎯', strategy: '將「過路客」變為「潛力飼主」', 
+                        goal: '吸引周邊潛在飼主成為 LINE 好友，建立一個可隨時觸及、低成本、高效率的在地顧客名單池。', 
+                        tools: ['門市引流 QR Code', '合作店家導流', '好友歡迎訊息'], 
+                        examples: { 
+                            dog: '提供「首次美容 9 折」作為加入好友誘因，並與鄰近的獸醫院合作曝光。',
+                            cat: '加入即贈「頂級貓草一份」，並在寵物用品店放置合作 QR Code。',
+                            newbie: '提供「新手爸媽飼養諮詢」服務，並在寵物社團、論壇宣傳。',
+                            senior: '與動物醫院合作，提供「高齡犬專屬舒緩按摩」體驗券。'
+                        }, 
+                        advanced: '透過 LINE 後台「分析」功能，追蹤不同管道（如：A獸醫院、B用品店）的好友增加數，找出最有效的引流策略。' 
+                    },
+                    { 
+                        id: 'engage', name: '2. 互動：24H 寵物管家', icon: '💬', strategy: '打造不打烊的「AI 數位照護師」', 
+                        goal: '透過自動化工具，解決 80% 的重複性問題（價目表、營業時間、預約諮詢），釋放寶貴人力，專注與毛孩的互動。', 
+                        tools: ['圖文選單', '關鍵字自動回應', '預約提醒與確認'], 
+                        examples: {
+                            dog: '圖文選單強調「狗狗美容」、「安親服務」，並設定關鍵字「貴賓」、「柴犬」自動回覆各犬種的美容注意事項。',
+                            cat: '設定「貓咪洗澡」、「貓咪住宿」等關鍵字回應，並在圖文選單提供「貓咪行為諮詢」預約連結。',
+                            newbie: '設定「幼犬」、「幼貓」關鍵字，自動提供新手飼主懶人包資訊。',
+                            senior: '圖文選單提供「老犬照護」、「寵物按摩」等服務項目，建立專業形象。'
+                        }, 
+                        advanced: '串接預約系統，飼主預約後，系統自動發送「行前準備」提醒（如：美容前8小時禁食），並在服務完成後，自動發送毛孩的可愛照片與狀態回報，大幅提升體驗與信任感。' 
+                    },
+                    { 
+                        id: 'convert', name: '3. 轉換：精準推薦', icon: '💰', strategy: '從「推銷產品」到「解決問題」', 
+                        goal: '對飼主與寵物進行貼標分眾，在對的時機，推薦他們真正需要的產品或服務，將信任轉化為訂單。', 
+                        tools: ['分眾訊息', '顧客標籤 (Tags)', '優惠券'], 
+                        examples: {
+                            dog: '對「皮膚敏感」的狗狗飼主，推送「低敏寵糧」或「藥浴SPA」的專屬優惠。',
+                            cat: '對「挑食」的貓咪飼主，提供「鮮食包試吃」的體驗券活動。',
+                            newbie: '對「幼犬」飼主，推薦「社會化訓練」的體驗課程。',
+                            senior: '對「關節退化」的老犬飼主，推送「葡萄糖胺」等保健品的知識與優惠組合。'
+                        }, 
+                        advanced: '深入分析後台數據，找出顧客的消費週期（如美容週期、飼料購買週期），在預計的消費時機前一週發送提醒訊息與小額優惠券，主動創造生意。' 
+                    },
+                    { 
+                        id: 'retain', name: '4. 留存：忠誠度', icon: '❤️', strategy: '將「一次客」培養成「品牌鐵粉」', 
+                        goal: '透過持續的專業關懷與社群經營，建立超越商業的長期醫病關係與社群歸屬感。', 
+                        tools: ['數位集點卡', '會員儲值方案', '寵物衛教知識'], 
+                        examples: {
+                            dog: '推出「美容月票」方案，一次購買四次美容享優惠價格，鎖定高頻率消費的飼主。',
+                            cat: '推出貓咪旅館儲值方案：「儲值 10 晚送 2 晚」，鎖定有出差、旅遊需求的飼主。',
+                            newbie: '發行數位集點卡：「單次消費滿$500集1點，集滿10點送一次基礎美容」。',
+                            senior: '定期分享「老犬居家環境改造」、「如何觀察貓咪腎病前兆」的專業衛教知識，建立專家形象。'
+                        }, 
+                        advanced: '建立 LINE 社群 (OpenChat)，讓鐵粉飼主在裡面交流飼養心得，店家定期舉辦「獸醫師線上Q&A」、「寵物行為師講座」，打造成在地最具影響力的寵物社群。' 
+                    }
+                ],
+                lineOACoreFeatures: [
+                    {
+                        id: 'rich-menu', title: '圖文選單：打造品牌的數位門面', icon: '🏠', description: '圖文選單是飼主加入好友後第一眼看到的品牌門面，它決定了飼主對您的第一印象。一個好的圖文選單，是 24 小時不打烊的「數位服務台」。',
+                        points: [ { title: '核心觀念：從「按鈕」到「自助服務台」', content: '將圖文選單視為您店面的延伸。它應該提供最清晰的導覽，讓飼主能一鍵找到 80% 他們想知道的資訊，例如：服務價目表、線上預約、毛孩動態、知識庫等。' }, { title: '規劃策略：飼主導向的資訊架構', content: '思考飼主最常問的問題是什麼？他們最想完成的任務是什麼？將這些項目放在最顯眼的位置。例如，「線上預約」和「價目表」的重要性，絕對高於「品牌故事」。' }, { title: 'AI 賦能實踐', content: '請 AI 扮演「寵物店的顧客體驗設計師」，為您的店家（例如：主打貓咪友善美容），規劃一個圖文選單的六宮格按鈕架構，並提供每個按鈕的建議文字與對應功能。' } ],
+                        richMenuExamples: [
+                            {
+                                title: '範例一：寵物美容/安親旅館',
+                                description: '此設計著重於提供核心資訊與建立信任感，目標是讓飼主感到方便、安心。',
+                                buttons: [ { icon: '📋', label: '服務價目表', purpose: '公開透明，減少重複詢問。' }, { icon: '🗓️', label: '線上預約', purpose: '簡化預約流程，提升效率。' }, { icon: '📸', label: '寶貝動態', purpose: '傳送美容/住宿照片影片。' }, { icon: '🎟️', label: '本月主打星', purpose: '刺激消費，引導轉換。' }, { icon: '👑', label: '會員專區', purpose: '提升顧客忠誠度與現金流。' }, { icon: '💡', label: '毛孩小學堂', purpose: '提供價值，建立專家形象。' }, ]
+                            },
+                            {
+                                title: '範例二：寵物用品/鮮食零售',
+                                description: '此設計專為線上導購與知識行銷而生。核心目標是簡化購物流程、提升客單價。',
+                                buttons: [ { icon: '🛒', label: '線上商城', purpose: '核心功能，直接導流至購物頁面。' }, { icon: '🍖', label: '本月新品', purpose: '推廣主打商品，創造話題。' }, { icon: '👨‍⚕️', label: '營養師諮詢', purpose: '提供專業價值，建立信任。' }, { icon: '❓', label: '常見問答FAQ', purpose: '降低客服壓力，提升購物體驗。' }, { icon: '❤️', label: '好評推薦', purpose: '展示顧客見證，促進轉換。' }, { icon: '🚚', label: '訂單查詢', purpose: '提供便利的售後服務。' }, ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'keyword-reply', title: '關鍵字自動回應：您的 24H 智慧助理', icon: '🤖', description: '將您從回答重複性問題的地獄中解放出來！透過設定常見問題的關鍵字，讓系統自動、即時地回覆顧客，大幅提升服務效率。',
+                        points: [ { title: '策略核心：鎖定「高頻率、低複雜」問題', content: '分析您的客服紀錄，找出最常被問到的問題，例如：「價格」、「營業時間」、「地址」、「預約」。將這些設為關鍵字，是啟動自動化的第一步。' }, { title: '內容優化：不只給答案，更要引導下一步', content: '回覆內容除了提供答案，最好能附上一個行動呼籲 (Call to Action)。例如，回答完價格後，可以附上「點此預約美容時段」的連結，引導顧客消費。' }, { title: 'AI 賦能實踐', content: '將您過去一個月的客戶問題列表丟給 AI，請它為您整理出前 10 大熱門關鍵字，並為每個關鍵字撰寫一則親切又專業的自動回覆腳本。' } ],
+                        keywordExamples: [
+                            { category: '通用類', keywords: ['價格', '價錢', '價目表', '多少錢'], response: '您好！👋 我們的詳細服務價目表請參考這裡喔：[請在此附上價目表連結或圖片]\n\n每位毛孩的體型與毛況都不同，建議您帶來現場讓我們專業美容師評估，或私訊毛孩照片給我們，報價會更準確喔！😊' },
+                            { category: "預約類", keywords: ["預約", "有空嗎", "時間"], response: "您好！想為您的寶貝預約嗎？\n\n您可以點擊下方圖文選單的「線上預約」，查看我們還可預約的時段並直接下訂喔！\n\n若有特殊需求，也歡迎直接留言，我們會盡快回覆您！" },
+                            { category: '服務諮詢類', keywords: ['貓', '洗澡', '住宿', '狗狗'], response: '您好！關於「貓咪洗澡」服務，我們的收費是從 $XXX 元起，會根據貓咪的品種、毛長與穩定度調整。\n\n我們設有貓咪專屬的美容空間，全程由專業貓美容師服務，給貓皇最舒適的體驗！歡迎隨時預約喔！😺' }
+                        ]
+                    },
+                    {
+                        id: 'tagging', title: '顧客標籤：精準行銷的基石', icon: '🏷️', description: '標籤是 LINE OA 最強大的功能之一，它讓您從「群發轟炸」走向「精準溝通」，是實現個人化行銷、提升顧客忠誠度的核心關鍵。',
+                        points: [ { title: '核心觀念：為顧客建立一個「數位病歷」', content: '每一次的互動，都是為顧客貼上新標籤的機會。目標是讓您在後台，就能清晰地看到每位毛孩的輪廓、需求與健康狀況。' }, { title: '標籤策略方法論 (手動 + 自動)', content: '<strong>1. 手動貼標籤 (一對一聊天中的洞察):</strong> 在與飼主的 1-on-1 對話中，當您得知關鍵資訊時，立即點擊顧客名稱旁的「+標籤」按鈕。<br/>- <strong>步驟 1：</strong> 在與顧客的聊天室中，點擊右上角的顧客檔案。<br/>- <strong>步驟 2：</strong> 在標籤區塊點擊「編輯」。<br/>- <strong>步驟 3：</strong> 輸入您建立好的標籤 (如 <code>品種:貴賓</code>) 或直接新增標籤，然後儲存。<br/><strong>2. 自動貼標籤 (善用 LINE 功能):</strong><br/>- <strong>透過加入好友管道：</strong> 為不同的 QR Code 設定不同的標籤。例如，在獸醫院張貼的 QR Code，自動貼上 <code>來源:獸醫推薦</code> 的標籤。<br/>- <strong>透過問卷功能：</strong> 建立簡單的問卷（如「毛孩健康調查」），顧客填答後，系統可根據其回答自動貼上標籤（例如選擇「皮膚敏感」的飼主，自動貼上 <code>需求:皮膚護理</code>）。' }, { title: 'AI 賦能實踐', content: '直接將以下指令複製給 AI，即可產出專屬您產業的標籤系統：<br/><br/><code class="text-xs p-2 bg-gray-200 rounded block whitespace-pre-wrap">你是一位專業的寵物店 LINE OA 行銷顧問。請為我設計一套包含「寵物品種、健康需求、消費偏好」三個維度的完整顧客標籤系統，並提供每個維度至少5個標籤範例。</code><br/><br/><div class="mt-2 text-sm p-3 bg-gray-200 rounded"><strong>【AI 產出範例】</strong><br/>- <strong>品種標籤：</strong><code>品種:貴賓</code>, <code>品種:柯基</code>, <code>品種:布偶貓</code>, <code>品種:米克斯</code><br/>- <strong>需求標籤：</strong><code>需求:皮膚敏感</code>, <code>需求:關節保健</code>, <code>需求:淚腺</code>, <code>需求:情緒緊張</code><br/>- <strong>消費標籤：</strong><code>消費:鮮食客</code>, <code>消費:SPA客</code>, <code>消費:高單價</code>, <code>狀態:VIP</code>, <code>狀態:沉睡客</code></div>' } ]
+                    },
+                     {
+                        id: 'coupon-design', title: '優惠券設計：刺激消費的臨門一腳', icon: '🎟️', description: '優惠券不只是折扣，更是引導飼主行為、提升客單價、刺激回購的強大策略工具。',
+                        points: [ { title: '核心觀念：從「折扣」思維到「策略」思維', content: '發券前，先問自己「這次的目標是什麼？」是為了吸引新客？提升消費頻率？還是推廣特定服務？不同的目標，決定了完全不同的券種設計。' }, { title: '設計策略：引導行為的四種券型', content: '<strong>1. 新客券：</strong>降低初次消費門檻（如：首次美容 9 折）。<br/><strong>2. 滿額券：</strong>鼓勵飼主加購商品（如：美容消費滿$1000，享零食8折）。<br/><strong>3. 服務推廣券：</strong>引導飼主嘗試高毛利服務（如：體驗頂級SPA，贈送一次草本藥浴）。<br/><strong>4. 喚醒券：</strong>針對超過三個月未消費的顧客發送專屬優惠，刺激回訪。' }, { title: 'AI 賦能實踐', content: '請 AI 扮演「資深零售行銷專家」，針對您的目標（例如：提升幼犬美容服務的預約率），設計三款不同誘因的優惠券活動文案，並分析各自的優劣勢。' } ],
+                        couponExamples: [
+                            { title: '新客券', icon: '🐾', description: '首次美容享 9 折優惠', details: '目標：降低新飼主初次消費的心理門檻，用低成本獲取一位在地新顧客。', color: '#3B82F6' },
+                            { title: '加購券', icon: '🛍️', description: '美容消費滿千，享零食 8 折', details: '目標：鼓勵飼主在美容後加購商品，有效提升客單價 (AOV)。', color: '#F59E0B' },
+                            { title: '服務升級券', icon: '✨', description: '體驗 SPA 服務，送潔牙乙次', details: '目標：在特定季節主動出擊，刺激高單價、高需求的服務消費。', color: '#10B981' },
+                            { title: '會員儲值禮', icon: '👑', description: '儲值 $3000 送 $500 美容金', details: '目標：鎖定忠實顧客，提升顧客終身價值 (LTV) 與店內現金流。', color: '#8B5CF6' }
+                        ]
+                    }
+                ],
+                practicalExercises: {
+                    lineOa: {
+                        id: 'practice-lineoa', icon: '✍️', title: '【動手實作 1】設計你的數位門面與智慧助理',
+                        description: '理論結合實踐，是掌握技能的最佳路徑。請根據您店家的實際情況，完成以下兩個小練習。',
+                        steps: [
+                            '<strong>圖文選單草圖：</strong> 拿出一張紙和筆，根據您店家的主要客群與服務項目，手繪一個您理想中的 LINE OA 六宮格圖文選單，並簡單標示每個按鈕的名稱與功能。',
+                            '<strong>關鍵字腳本：</strong> 寫下 3 個您的飼主最常透過電話或當面詢問的問題（例如：價格、預約時間、特殊服務），並為每一個問題設計一則專業、親切且能引導下一步行動的「自動回應訊息」。'
+                        ]
+                    },
+                    textPrompt: {
+                        id: 'practice-text', icon: '✍️', title: '【動手實作 2】你的第一位 AI 文案助理',
+                        description: '現在，讓我們練習如何對 AI 下達清晰的指令，讓它成為您的得力助手。',
+                        steps: [
+                            '<strong>定義行銷任務：</strong> 首先，設定一個明確的行銷目標。例如：「推廣本店最新的『狗狗夏日清涼SPA』優惠活動」。',
+                            '<strong>套用 Prompt 框架：</strong> 打開您慣用的 AI 工具（如 ChatGPT, Gemini），運用本課程教授的「結構化 Prompt 指令」七大要素，撰寫一則完整的指令給 AI。',
+                            '<strong>審核與優化：</strong> 檢視 AI 產出的文案初稿。思考：它是否符合您的品牌語氣？是否遺漏了重要資訊？動手修改它，加入您店家的獨特風格與人性溫度，讓文案更臻完美。'
+                        ]
+                    },
+                    imagePrompt: {
+                         id: 'practice-image', icon: '🎨', title: '【動手實作 3】AI 視覺魔法師初體驗',
+                         description: '視覺是行銷的關鍵第一印象。這個練習將幫助您學會如何將腦中的畫面，轉化為 AI 看得懂的指令。',
+                         steps: [
+                             '<strong>構思宣傳畫面：</strong> 請先想像一幅最能代表您店家「狗狗夏日SPA」的宣傳圖。它給人什麼感覺？（例如：清爽、可愛、專業？）畫面中有什麼元素？',
+                             '<strong>拆解視覺指令：</strong> 運用課程中教授的「圖像生成心法」，將您的想像，拆解成「主體」、「場景」、「風格」、「光線」、「構圖」等具體的英文關鍵字。',
+                             '<strong>組合 Prompt：</strong> 將這些關鍵字，組合成一則完整的、適合輸入到 AI 圖像生成工具的英文 Prompt。這個練習的重點在於「思考與拆解」，而非生成完美的圖片。'
+                         ]
+                    }
+                },
+                aiTools: [
+                    { category: '思考、規劃與搜尋', icon: '🧠', tools: [ { name: 'ChatGPT & Gemini', description: '您的 AI 策略軍師與創意大腦。', lineOaApplication: '<strong>LINE OA 應用：</strong> Brainstorm 一整個月的 LINE OA 主題內容（如：幼犬教養、貓咪行為學）、撰寫吸引人的圖文訊息文案、設計在地化的促銷活動。' }, { name: 'NotebookLM', description: '您的私人知識庫與研究助理。', lineOaApplication: '<strong>LINE OA 應用：</strong> 上傳各種品種犬的照護指南、寵物營養學資料，快速生成專業知識型文章，用於 LINE 圖文訊息或社群貼文，建立專家形象。' }, { name: 'Perplexity', description: '結合 AI 的對話式搜尋引擎，提供精準、附帶來源的答案。', lineOaApplication: '<strong>LINE OA 應用：</strong> 快速查詢競爭品牌的最新活動、了解新型寵物食品的評價，作為 LINE 內容行銷與經營策略的參考。' } ] },
+                    { category: '圖像生成與視覺編修', icon: '🎨', tools: [ { name: 'Gemini & ChatGPT (多模態)', description: '內建的 DALL-E 3 和 Imagen 模型，能夠根據文字描述快速生成高品質圖片。', lineOaApplication: '<strong>LINE OA 應用：</strong> 產生獨一無二的店家吉祥物（如：一隻可愛的柴犬店長）、為優惠券或活動設計「毛孩變身」的吸睛配圖、製作圖文選單的背景圖。' }, { name: 'KlingAI / Midjourney', description: '專業級的圖像與動畫生成工具，能產出極具藝術感的視覺作品。', lineOaApplication: '<strong>LINE OA 應用：</strong> 製作高質感的品牌形象圖（如：乾淨、舒適、溫暖的店內氛圍），或生成短動畫用於 LINE Voom，提升品牌專業度。' }, { name: 'Canva', description: '視覺設計的瑞士刀，是所有行銷素材最終產出的主力平台。', lineOaApplication: '<strong>LINE OA 應用：</strong> 將 AI 生成的圖片，快速套用模板製作成符合 LINE 尺寸的價目表、圖文訊息、優惠券，是行銷執行的最後一哩路。' } ] },
+                    { category: '影片生成與短影音製作', icon: '🎬', tools: [ { name: 'SORA / Veo / KlingAI', description: '頂尖的文生影片模型，能將您的創意轉化為動態影像。', lineOaApplication: '<strong>LINE OA 應用：</strong> 製作「膽小貓咪變親人」的溫馨故事短片、展示寵物SPA流程的短片，發佈於 LINE Voom 吸引眼球。' }, { name: 'CapCut (剪映)', description: '功能強大且易於上手的影片剪輯軟體。', lineOaApplication: '<strong>LINE OA 應用：</strong> 快速剪輯店內毛孩互動、美容前後對比等短影音，是 LINE Voom 內容產製的主力工具。' } ] },
+                ],
+                promptFramework: [
+                    { icon: '💡', title: "基礎核心：文本生成的結構化 Prompt 指令", subtitle: "高品質輸出的關鍵，在於讓 AI 精準理解你的需求", description: "一個結構完整的 Prompt 能引導 AI 在正確的框架下思考，避免產生模糊或無關的答案。請務必掌握以下核心要素：", elements: [ { name: "1. What (任務)", detail: "清晰定義任務。例如：「撰寫一篇針對<strong class='font-bold' style='color:#00529B'>『新手貓飼主』</strong>的 LINE 推播文案」。" }, { name: "2. Why (目的)", detail: "說明最終目標。例如：「目的是為了推廣我們的<strong class='font-bold' style='color:#00529B'>『幼貓健康檢查』</strong>優惠方案」。" }, { name: "3. Who (角色/受眾)", detail: "指定 AI 角色及溝通對象。例如：「你是一位<strong class='font-bold' style='color:#00529B'>資深的貓行為諮詢師</strong>，對象是充滿愛心但可能有點焦慮的新手貓爸媽」。" }, { name: "4. How (格式/風格)", detail: "規定輸出格式、語氣。例如：「請用<strong class='font-bold' style='color:#00529B'>溫暖且有同理心的語氣</strong>，格式為：[標題] + [內文] + [行動呼籲]，總字數在 150 字內」。" }, { name: "5. Limit (限制)", detail: "設定限制條件，避免離題。例如：「請<strong class='font-bold' style='color:#00529B'>避免使用過於專業的醫學術語</strong>，重點強調關懷、預防與健康」。" }, { name: "🔑 6. Context (背景資料) - 避免AI幻覺的關鍵！", detail: "這是避免 AI 產生「幻覺」(一本正經地胡說八道) 的最關鍵步驟！在提問時，盡可能提供完整的<strong class='font-bold' style='color:#00529B'>背景資料、參考範例、以及相關的上下文資訊</strong>。你給的資料越豐富，AI 就越能理解您的真實意圖，產出更貼切、更準確的內容。", imgSrc: AI_HALLUCINATION_IMAGE }, { name: "✅ 7. Human Review (人類最終審核)", detail: "<strong>AI 是您的副駕，不是主駕</strong>。AI 產出的內容<strong class='font-bold' style='color:#D92D20'>務必</strong>經過您的專業判斷進行最終修改，確保其準確性、符合品牌調性，並注入真正的人性溫度。" } ] },
+                    { icon: '➡️', title: "進階對話：追問 (Deepen)", subtitle: "從「單點答案」到「方案比較」的關鍵技巧", description: '當 AI 給出初步答案後，不要就此打住。透過追問，您可以挖掘更多可能性。<br/><strong>實戰句法：</strong>「針對這個幼貓健檢方案，請提供三個不同的價格組合。」、「除了這個標題，還有沒有更能引發飼主共鳴的選項？」' },
+                    { icon: '🔄', title: "進階對話：反問 (Challenge)", subtitle: "引導 AI 思考您沒想到的盲點", description: '扮演反對者，挑戰 AI 的假設與結論。這能迫使 AI 從不同角度思考。<br/><strong>實戰句法：</strong>「你覺得這個方案對已經有家庭獸醫的飼主來說，吸引力足夠嗎？」、「如果競爭對手也推出類似方案，我們該如何應對？」' },
+                    { icon: '✍️', title: "優化技巧：改寫 (Rewrite)", subtitle: "一份內容，多種用途的最佳捷徑", description: '這是內容再利用的最強技巧。要求 AI 根據不同平台、不同受眾或不同目的，變換內容的語氣、風格和長度。<br/><strong>實戰句法：</strong>「請將這篇專業的貓咪行為學文章，改寫成一篇適合發在 Instagram 的、活潑有趣的短貼文。」' },
+                    { icon: '📖', title: "優化技巧：擴寫 (Expand)", subtitle: "從「單點概念」到「完整論述」的內容增幅術", description: '當 AI 產出一個好的觀點或大綱時，您可以要求它針對特定段落進行擴充，增加細節、舉例或佐證，讓內容更飽滿。<br/><strong>實戰句法：</strong>「這個觀點很棒，請針對第二點『建立正向連結』，擴寫成 300 字的詳細說明，並加入一個貓咪訓練的實際案例。」' }
+                ],
+                imagePromptingFramework: {
+                    title: "圖像生成心法：從想法到畫面的精準溝通",
+                    description: "AI 圖像生成的核心，在於學會如何下達「看得懂的指令」。一個好的 Prompt 如同給 AI 畫師一份清晰的設計稿，能大幅提升圖片的準確性與質感。",
+                    foundation: { title: "基礎結構：人、物、境的黃金三角", description: "這是所有成功圖像 Prompt 的基石，確保 AI 能理解您想畫的「核心內容」。", elements: [ { name: "主體 (Subject)", detail: "圖片中最重要的主角是誰？<br/>例：一隻<strong class='font-bold'>開心的黃金獵犬</strong>正在洗澡。" }, { name: "場景 (Environment)", detail: "主角在哪裡？背景是什麼？<br/>例：在一個<strong class='font-bold'>充滿陽光的寵物美容室</strong>，背景有專業的美容工具。" }, { name: "互動 (Action/Object)", detail: "主角在做什麼？<br/>例：牠<strong class='font-bold'>身上滿是泡泡</strong>，表情非常享受。" } ] },
+                    advanced: { title: "進階技法：注入靈魂的七大藝術指令", description: "當基礎結構穩固後，透過以下藝術指令的疊加，您就能讓 AI 產出具備專業美感、風格獨特的商業級圖像。", elements: [ { name: "1. 藝術風格", description: "模仿特定流派。", example: "例如：皮克斯動畫風格 (in the style of Pixar animation), 溫馨插畫風格, 現代簡約風格。" }, { name: "2. 構圖", description: "決定畫面的視角。", example: "例如：特寫鏡頭 (close-up shot), 由下往上拍 (low angle shot), 淺景深 (shallow depth of field)。" }, { name: "3. 光線", description: "模擬真實的燈光效果。", example: "例如：明亮的自然光 (bright natural light), 柔和的窗光, 聚光燈效果。" }, { name: "4. 細節與質感", description: "強調材質或特定效果。", example: "例如：超高解析度 (hyper-detailed), 4K, 濕潤的毛髮質感 (wet fur texture)。" } ] }
+                },
+                imageEditingFramework: {
+                    title: "圖像編修與整合：從 AI 素材到行銷成品", icon: "✂️", description: "AI 生成的圖片只是半成品。真正的魔法，發生在您將這些素材，透過編修與整合，轉化為能直接應用於 LINE 行銷的「即戰力素材」。",
+                    points: [ { title: "1. AI 素材生成", content: "使用 Gemini, Midjourney 等工具，生成高品質的「寵物美容前後對比」、「可愛寵物」等基礎圖像素材。" }, { title: "2. 快速雲端編修", content: "利用 Canva 等工具的 AI 功能，進行一鍵去背、調整光線，快速處理原始素材。" }, { title: "3. 整合設計", content: "在 Canva 中，將編修好的圖片，加上您的 Logo、活動文案、價格等資訊，排版成符合 LINE 尺寸的價目表或優惠券。" }, { title: "4. 發佈與應用", content: "將最終完成的設計稿，應用於您的 LINE OA 圖文選單、圖文訊息、Voom 貼文等，實現從 AI 創意到商業價值的最後一哩路。" } ]
+                },
+                aiRisks: [
+                    { title: "失去人性溫度", description: "過度依賴自動化回覆，可能讓飼主覺得品牌冷漠，尤其在處理寵物健康或客訴問題時。必須謹慎設定自動與手動的界線。" },
+                    { title: '資訊準確性', description: "AI 可能會提供錯誤的飼養或醫療建議。所有由 AI 產出的專業知識（如疾病預防），都必須經過專家的審核才能發布。" },
+                    { title: "客戶隱私", description: "切勿將飼主的個資或寵物照片輸入公開的 AI 模型。若提供到府服務，需妥善保護飼主地址等敏感資訊。" },
+                    { title: "服務承諾風險", description: "AI 客服可能做出超出店家能力的承諾（如「保證改善所有行為問題」）。需設定明確的免責聲明與服務條款，並由人工介入最終確認。" }
+                ],
+                masterMindset: [
+                    { quote: "如果你在市場上沒有獨特性,那麼你就只能參與價格競爭。", author: "Jack Trout" },
+                    { quote: "成功的行銷來自於『故事+產品+體驗』的完整結合。", author: "Donald Miller" },
+                    { quote: "品牌的目標不是讓所有人都喜歡,而是讓正確的人熱愛。", author: "Marty Neumeier" },
+                    { quote: "顧客記住的不是你說了什麼,而是你讓他們感受到什麼。", author: "Maya Angelou" },
+                    { quote: "最成功的企業不是賣產品,而是賣解決方案。", author: "Clayton Christensen" }
+                ],
+                aiToolListData: [
+                    { category: '思考與規劃類', toolName: 'ChatGPT / Gemini', coreUse: '思考討論、企劃發想、觀點想法、概念延伸、深度研究、日常對話、生活應用、顧問平台', typicalUseCase: '腦力激盪、課程設計、專案構想、策略討論' },
+                    { category: '思考與規劃類', toolName: 'GitMind', coreUse: '心智圖繪製、邏輯整理', typicalUseCase: '梳理複雜問題、架構化思路、規劃專案流程' },
+                    { category: '資訊查詢與摘要類', toolName: 'Perplexity', coreUse: '網路即時資訊查詢、比較分析', typicalUseCase: '查找方案比較、交通資訊、行程規劃' },
+                    { category: '資訊查詢與摘要類', toolName: 'NotebookLM', coreUse: '大量資料快速理解、語音摘要、主題整理、問答彙整', typicalUseCase: '處理長篇文件、課程資料、會議內容消化' },
+                    { category: '資訊查詢與摘要類', toolName: 'Google AI Studio', coreUse: '語音轉文字、會議摘要', typicalUseCase: '會議記錄整理、訪談逐字稿轉換' },
+                    { category: '簡報與內容轉換類', toolName: 'Gamma', coreUse: '資訊轉 PPT 資產化', typicalUseCase: '將研究成果、資料整理成簡報' },
+                    { category: '簡報與內容轉換類', toolName: 'NapkinAI', coreUse: '文字段落轉插圖', typicalUseCase: '課程圖解、社群文案插圖' },
+                    { category: '圖像與視覺創作類', toolName: 'Canva', coreUse: '圖像設計、AI修圖、影片編修', typicalUseCase: '社群圖卡、行銷海報、課程素材設計' },
+                    { category: '圖像與視覺創作類', toolName: 'KlingAI', coreUse: 'AI圖像與動畫生成', typicalUseCase: '角色動態設計、視覺故事創作' },
+                    { category: '圖像與視覺創作類', toolName: 'Midjourney', coreUse: '高畫質質感圖像生成', typicalUseCase: '品牌視覺、封面圖、藝術創作' },
+                    { category: '聲音與音樂類', toolName: 'MiniMax, Clone Voice', coreUse: '文字轉語音', typicalUseCase: '課程配音、虛擬主持人語音' },
+                    { category: '聲音與音樂類', toolName: 'SUNO', coreUse: 'AI 音樂創作', typicalUseCase: '影片配樂、品牌音樂設計' },
+                    { category: '虛擬角色類', toolName: 'D-ID', coreUse: 'AI 虛擬代言人影片', typicalUseCase: '課程開場、品牌介紹影片' },
+                    { category: '影片製作類', toolName: '剪映', coreUse: '影片剪輯', typicalUseCase: '課程影片、短影音製作' },
+                    { category: '手機 APP', toolName: '小影、美圖秀秀, Playground, mojo, Beatleap', coreUse: '行動影片與圖片編修', typicalUseCase: '即時社群發佈、影片快速編輯' },
+                    { category: '私域平台經營類', toolName: 'Line OA', coreUse: '官方帳號經營、訊息推播', typicalUseCase: '學員互動、行銷推播' },
+                ],
+                aiFiveQuadrants: {
+                    title: "附錄二: TONY 老師的 AI 五象限", imageUrl: AI_FIVE_QUADRANTS_IMAGE, description: "這套框架是 TONY 老師獨創的 AI 應用戰略思維模型，旨在幫助您釐清在不同商業情境下，應該如何思考與定位 AI 所扮演的角色，從而做出最有效益的決策。",
+                    quadrants: [
+                        { id: 'ai-plus', symbol: 'AI+', title: 'AI 加法', core: "從工具出發的技術導向，強調先從技術工具切入，建立AI技能基礎，視這些技能為內功修煉期。", explanation: "此階段重視AI素養(AI Literacy)的培養，了解AI原理、能力與局限。精通工具本身並非最終目的，而是內化為一種隨時能支援解決問題的『戰術』能力。", application: "寵物美容師參加AI圖像生成工作坊，學習如何為店內毛孩設計獨特的卡通風格形象照。" },
+                        { id: 'plus-ai', symbol: '+AI', title: '加 AI', core: "從需求出發的應用導向，以真實需求和問題為出發點，將AI作為解決問題的工具。", explanation: "理論基礎是人本設計與設計思考，先定義痛點，再思考技術如何介入。不是先問『AI能做什麼』，而是『有哪些事可讓AI來幫我做』。", application: "為了解決飼主無法即時了解毛孩狀況的痛點，導入結合AI的LINE OA，在美容後自動發送毛孩的可愛照片與狀態更新，提升飼主安心感。" },
+                        { id: 'ai-minus', symbol: 'AI-', title: 'AI 減法', core: "做減法的效率導向，利用AI來移除繁瑣或低價值的工作步驟，以提升效率和專注核心。", explanation: "其價值在於為我們『減負』(subtraction)，砍掉不必要的流程與干擾。最好的AI應用，不是讓你做更多事，而是讓你少做沒必要的事。", application: "導入AI客服自動回覆『美容價目表』、『預約時段』、『注意事項』等 80% 的常見問題，讓美容師能專注於服務眼前的毛孩。" },
+                        { id: 'ai-divide', symbol: 'AI/', title: 'AI 除法', core: "進行重構的系統導向，在AI的輔助下對現有業務和工作流程進行重構與再造。", explanation: "『除法』意味著拆解與分工，將複雜任務拆解成更小的部分，再重新建構一個更有效的系統。AI真正厲害的地方，是讓我們重新看見事情該怎麼做。", application: "將傳統『一人包辦』的預約、諮詢、美容、通知流程，拆解為由不同AI工具輔助的模組，例如AI自動排程、AI回覆初步諮詢、美容師專注服務、系統自動發送完成通知。" },
+                        { id: 'xai', symbol: '×AI', title: '乘載 AI', core: "設計角色的共創導向，AI不再只是工具，而是被設計成團隊成員、協作者，與人共同創造價值。", explanation: "『乘法』意味著人與AI的能力相乘，發揮1+1>2的效果。AI不是你手上的工具，而是你工作流程中的一份子，形成所謂的『仿生組織』。", application: "店家與AI共同創作一系列『狗狗行為學』的社群短影音，由AI生成腳本與虛擬狗狗主持人，店長負責提供專業知識與最終審核，打造獨特的品牌內容。" }
+                    ]
+                }
+            };
+
+            // --- HTML 模板生成函數 ---
+
+            const createPreCourseFocus = (questions) => `
+                <div id="pre-course" class="mb-16 pb-10 px-6 md:px-10" style="background-color: var(--background-light);">
+                    <h2 class="text-3xl md:text-4xl font-extrabold pt-8 mb-6 border-b pb-3" style="color: var(--primary-dark); border-color: var(--gray-light);">模組 0: <span style="color: var(--accent-blue);">課前聚焦</span>與價值承諾</h2>
+                    <p class="text-gray-700 mb-8 text-base md:text-lg border-b pb-4 font-bold">在課程開始前，讓我們先聚焦寵物產業老闆們最真實的痛點。以下問題彙整自過往學員的課前提問，它們將是貫穿本課程的核心，確保學習內容能精準對應您的日常挑戰。</p>
+                    <div class="space-y-6">
+                        ${questions.map(item => `
+                            <div class="rounded-lg shadow-lg border-l-4 overflow-hidden transition-shadow duration-300 hover:shadow-xl" style="background-color: var(--background-light); border-color: var(--accent-blue);">
+                                <div class="p-4" style="background-color: var(--gray-light);">
+                                    <h4 class="text-base md:text-lg font-bold flex items-start">
+                                        <span class="text-xl mr-3 font-bold" style="color: var(--gray-dark);">Q:</span>
+                                        ${item.question}
+                                    </h4>
+                                </div>
+                                <div class="p-4 border-t" style="background-color: #F0FDF4; border-color: var(--gray-light);">
+                                     <h4 class="text-base md:text-lg font-bold flex items-start">
+                                        <span class="text-xl mr-3 font-extrabold" style="color: var(--accent-green);">A:</span>
+                                        <span style="color: var(--primary-dark);">${item.solution}</span>
+                                    </h4>
+                                </div>
+                                <div class="p-3 border-t" style="background-color: #EFF6FF; border-color: var(--gray-medium);">
+                                    <p class="text-sm font-bold flex items-center" style="color: var(--accent-blue);">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" />
+                                        </svg>
+                                        <span class="font-normal">${item.guidance}</span>
+                                    </p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            const createInstructorAndIntro = (bio) => {
+                const detailedBio = bio.detailedBio || [];
+                return `
+                <div id="intro" class="mb-16 pb-10 px-6 md:px-10" style="background-color: var(--background-light);">
+                    <h2 class="text-3xl md:text-4xl font-extrabold pt-8 mb-6 border-b pb-3" style="color: var(--primary-dark); border-color: var(--gray-light);">模組一: 課程定位與<span style="color: var(--accent-blue);">講師介紹</span></h2>
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-8 p-6 mb-10 border-l-4" style="background-color: var(--gray-light); border-color: var(--accent-blue);">
+                        <div class="w-40 md:w-48 flex-shrink-0">
+                            <img src="${TONY_PHOTO_URL}" alt="Tony Yang 楊文澤老師" class="w-full h-auto object-cover rounded-lg shadow-lg border-4 bg-gray-200" style="border-color: var(--accent-blue);" onerror="this.onerror=null;this.src='https://placehold.co/192x240/194374/FFFFFF?text=TONY';">
+                        </div>
+                        <div class="flex-1 text-center md:text-left">
+                            <p class="text-xl font-extrabold mb-2" style="color: var(--accent-blue);">講師：${bio.name}</p>
+                            <div class="text-gray-700 text-base md:text-lg space-y-3">
+                                <p class="font-normal"><span class="font-bold">核心定位：</span><span class="font-extrabold" style="color: var(--accent-blue);">${bio.position}</span></p>
+                                <p class="font-normal"><span class="font-bold">實戰資歷：</span>${bio.experience}</p>
+                                <p class="font-normal"><span class="font-bold">教學理念：</span>${bio.philosophy}</p>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2 justify-center md:justify-start">
+                                ${bio.tags.map(tag => `<span class="text-sm font-bold px-3 py-1 rounded-sm border" style="color: var(--primary-dark); background-color: var(--background-light); border-color: var(--gray-light);">${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    ${detailedBio.length > 0 ? `
+                        <div class="mt-10">
+                            <h3 class="text-2xl font-extrabold mb-4 text-center" style="color: var(--primary-dark);">講師背景介紹</h3>
+                            <div class="flex flex-wrap justify-center gap-3 mb-6 p-3 rounded-lg" style="background-color: var(--gray-light);">
+                                ${detailedBio.map((tab, index) => `
+                                    <button data-tab-group="bio-tabs" data-tab-target="#bio-tab-${tab.id}" class="tab-button px-4 py-2 text-base font-bold transition duration-300 rounded-md shadow-sm flex items-center gap-2 ${index === 0 ? 'active' : ''}" style="border: 1px solid var(--gray-medium);">
+                                        ${tab.icon} ${tab.title}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div class="p-6 rounded-lg shadow-inner border" style="background-color: #F9FAFB; border-color: var(--gray-medium);">
+                                ${detailedBio.map((tab, index) => `
+                                    <div id="bio-tab-${tab.id}" class="tab-content ${index === 0 ? 'active' : ''}">
+                                        <h4 class="text-xl font-extrabold mb-3" style="color: var(--accent-blue);">${tab.title}</h4>
+                                        <ul class="list-disc list-inside space-y-2 text-base font-normal text-gray-700">
+                                            ${tab.content.map(item => `<li>${item}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+                `;
+            }
+
+            const createCopyrightNotice = (notice) => `
+                <div id="copyright" class="mb-16 px-6 md:px-10">
+                    <div class="p-6 rounded-lg shadow-md border-l-4 flex flex-col md:flex-row items-center gap-6" style="background-color: #FFFBEB; border-color: #F59E0B;">
+                        <img src="https://i.postimg.cc/pXBKwVhV/image.png" alt="Tony Yang Logo" class="w-40 h-40 object-contain flex-shrink-0">
+                        <div class="flex-1 text-center md:text-left">
+                             <h3 class="text-xl font-extrabold mb-3 flex items-center justify-center md:justify-start" style="color: #B45309;">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                ${notice.title}
+                            </h3>
+                            <div class="text-base space-y-2" style="color: #78350F;">
+                                ${notice.content.map(p => `<p class="font-normal">${p}</p>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const createMarketTrend = (data) => {
+                const { painPoints, goldenRules } = data;
+                const trendAnalysis = [
+                    { title: "市場洞察：寵物人性化與精緻服務", dataPoint: '寵物市場年產值突破 600 億', analysis: '台灣寵物市場正從「飼養」走向「家人化」，飼主願意為毛孩投入更多資源，追求<strong class="font-bold">「健康福祉」、「生活品質」與「情感體驗」</strong>。高單價的鮮食、寵物美容SPA、行為訓練課程等精緻服務，是未來含金量最高的藍海市場。', color: 'var(--accent-blue)' },
+                    { title: "私域紅利：毛爸媽社群的信任經濟", dataPoint: 'LINE 社群活躍度高達 75%', analysis: '寵物產業是典型的「信任經濟」。飼主極度依賴口碑與專業建議。LINE OA 是建立<strong class="font-bold">「專家信任感」</strong>與經營<strong class="font-bold">「鐵粉社群」</strong>的最佳利器，能將單次消費的客人，轉化為持續互動、高回購率的品牌擁護者。', color: 'var(--accent-blue)' },
+                    { title: "效率紅利：AI 賦能的數位照護師", dataPoint: '客服時間節省 40%+', analysis: '生成式 AI 是您的<strong class="font-bold">「虛擬寵物顧問」與「行銷小編」</strong>。它能自動回覆常見的飼養問題、產出衛教內容、提醒預約，將您從重複性諮詢中解放，專注於<strong class="font-bold">提升專業服務品質與毛孩的互動溫度</strong>。', color: 'var(--accent-green)' }
+                ];
+                const platformComparisonData = [
+                    { platform: 'LINE OA', trafficType: '私域流量', icon: '🚀', description: '品牌自有資產，深度經營熟客的核心渠道。', metrics: [ { label: '核心定位', value: '深度關係經營' }, { label: '觸及率', value: '90%+', highlight: true }, { label: '互動深度', value: '高 (一對一私訊)' }, { label: '數據掌控', value: '高 (自有數據)', highlight: true }, { label: '長期成本', value: '低 (訊息費用)' }, ], isRecommended: true },
+                    { platform: 'Facebook / Instagram', trafficType: '公域流量', icon: '🌐', description: '擴大品牌曝光，接觸潛在新客群的流量入口。', metrics: [ { label: '核心定位', value: '品牌曝光與導流' }, { label: '觸及率', value: '5-20% (演算法)' }, { label: '互動深度', value: '中 (公開留言)' }, { label: '數據掌控', value: '低 (平台所有)', highlight: true }, { label: '長期成本', value: '高 (廣告費用)' }, ], isRecommended: false },
+                    { platform: 'Email / EDM', trafficType: '私域流量', icon: '✉️', description: '適合發送會員帳單或官方通知的輔助渠道。', metrics: [ { label: '核心定位', value: '官方資訊佈達' }, { label: '觸及率', value: '15-25%' }, { label: '互動深度', value: '低 (單向通知)' }, { label: '數據掌控', value: '高 (自有數據)' }, { label: '長期成本', value: '中 (平台月費)' }, ], isRecommended: false }
+                ];
+                return `
+                <div id="market-trend" class="mb-16 pb-10 px-6 md:px-10" style="background-color: var(--background-light);">
+                    <h2 class="text-3xl md:text-4xl font-extrabold pt-8 mb-6 border-b pb-3" style="color: var(--primary-dark); border-color: var(--gray-light);">模組二: <span style="color: var(--accent-blue);">寵物市場趨勢</span>與數位商機</h2>
+                    <p class="text-gray-700 mb-8 text-base md:text-lg border-b pb-4 font-bold">洞悉市場脈動，才能精準出擊。本章節將解析三大關鍵趨勢，助您找到寵物產業的數位黃金交叉點。</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                        <div>
+                            <h3 class="text-2xl font-extrabold mb-4 flex items-center" style="color: var(--primary-dark);"><span class="text-3xl mr-2 font-extrabold" style="color: var(--accent-blue);">📊</span> 關鍵數據與<strong class="font-extrabold">趨勢分析</strong></h3>
+                            <div class="w-full h-auto mb-4 rounded-md overflow-hidden shadow-lg border" style="border-color: var(--gray-light);"><img src="${MARKET_TREND_IMAGE}" alt="寵物市場趨勢圖" class="w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/00529B/FFFFFF?text=寵物市場趨勢';"></div>
+                            <ul class="space-y-4">
+                                ${trendAnalysis.map(data => `<li class="p-4 rounded-sm shadow-md border-l-4" style="background-color: var(--gray-light); border-color: ${data.color};"><p class="text-xl font-extrabold mb-2" style="color: ${data.color};">${data.title} (${data.dataPoint})</p><p class="text-gray-700 text-base font-normal">${data.analysis}</p></li>`).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                             <h3 class="text-2xl font-extrabold mb-4 flex items-center" style="color: var(--primary-dark);"><span class="text-3xl mr-2 text-red-600 font-extrabold">🚨</span> 寵物產業的<strong class="font-extrabold">經營黑洞</strong></h3>
+                             <ul class="space-y-4">
+                                ${painPoints.map((point, index) => `
+                                <li class="p-4 bg-red-50 border-l-4 rounded-sm shadow-sm border-red-500 overflow-hidden">
+                                    <span class="font-extrabold text-red-700 block mb-1 text-xl">${point.title}</span>
+                                    <p class="text-gray-700 font-normal text-base mb-3">${point.description}</p>
+                                    ${point.solution ? `
+                                    <div class="pt-3 border-t border-red-200">
+                                        <button data-accordion-toggle="pain-point-${index}" class="accordion-button font-extrabold text-base flex items-center justify-between w-full text-left transition-colors duration-300 rounded-md hover:bg-red-100 p-1 -m-1">
+                                            <span class="flex items-center" style="color: var(--accent-green);"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L10 14l-1 1-1 1H6v2H2v-4l4.257-4.257A6 6 0 1118 8zm-6-4a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd" /></svg>本課程解方</span>
+                                            <span class="transform transition-transform duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" style="color: var(--accent-green);"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg></span>
+                                        </button>
+                                        <div id="pain-point-${index}" class="accordion-content"><p class="text-base font-normal mt-2 pl-7" style="color: var(--accent-green);">${point.solution}</p></div>
+                                    </div>` : ''}
+                                </li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-extrabold mb-6 flex items-center justify-center text-center" style="color: var(--primary-dark);"><span class="text-3xl mr-2 font-extrabold" style="color: var(--accent-blue);">⚔️</span> 三大溝通渠道專業比較：<strong class="font-extrabold">公域 vs. 私域</strong></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            ${platformComparisonData.map(platform => `
+                            <div class="rounded-lg shadow-lg border-2 p-5 flex flex-col transition-all duration-300 hover:shadow-xl hover:scale-105 ${platform.isRecommended ? 'border-blue-500 shadow-blue-200' : 'border-gray-200'}" style="border-color: ${platform.isRecommended ? 'var(--accent-blue)' : 'var(--gray-medium)'}; background-color: var(--background-light);">
+                                <div class="text-center mb-4">
+                                    <p class="font-bold text-sm rounded-full px-3 py-1 inline-block ${platform.trafficType.includes('私域') ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">${platform.trafficType}</p>
+                                    <h4 class="text-2xl font-extrabold mt-3" style="color: ${platform.isRecommended ? 'var(--accent-blue)' : 'var(--primary-dark)'};">${platform.icon} ${platform.platform}</h4>
+                                    <p class="text-sm font-bold mt-1" style="color: var(--gray-dark);">${platform.description}</p>
+                                </div>
+                                <ul class="space-y-3 flex-grow">
+                                    ${platform.metrics.map(metric => `<li class="flex justify-between items-center text-sm border-t pt-2" style="border-color: var(--gray-light);"><span class="font-bold text-gray-600">${metric.label}</span><span class="font-extrabold text-right" style="color: ${metric.highlight ? 'var(--warn-red)' : 'var(--primary-dark)'};">${metric.value}</span></li>`).join('')}
+                                </ul>
+                                ${platform.isRecommended ? `<p class="text-center text-sm font-bold mt-4 p-2 rounded-md" style="background-color: var(--accent-blue); color: white;">策略首選：建立品牌核心資產</p>` : ''}
+                            </div>`).join('')}
+                        </div>
+                    </div>
+                    <div class='mt-12'>
+                        <h3 class="text-2xl font-extrabold mb-6 flex items-center justify-center" style="color: var(--primary-dark);"><span class="text-3xl mr-2 font-extrabold" style="color: var(--accent-blue);">💡</span> 結論：三大數位行銷<strong class="font-extrabold">黃金法則</strong></h3>
+                        <div class="space-y-4">
+                            ${goldenRules.map((rule, index) => `
+                            <div class="rounded-lg shadow-lg border-l-4 overflow-hidden" style="background-color: var(--gray-light); border-color: var(--accent-blue);">
+                                <button data-accordion-toggle="rule-${index}" class="accordion-button w-full p-4 flex justify-between items-center text-left">
+                                    <h4 class="text-xl font-extrabold" style="color: var(--accent-blue);">${index + 1}. ${rule.title}</h4>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" style="color: var(--accent-blue);"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                                </button>
+                                <div id="rule-${index}" class="accordion-content">
+                                    <div class="p-4 pt-0">
+                                        <p class="text-base font-bold mb-4" style="color: var(--gray-dark);">${rule.description}</p>
+                                        <div class="border-t pt-4" style="border-color: var(--gray-medium);">
+                                            <h5 class="font-extrabold text-base mb-2" style="color: var(--primary-dark);">如何實踐 (HOW-TO):</h5>
+                                            <ul class="list-disc list-inside space-y-2 pl-4 text-base">
+                                                ${rule.actionPoints.map(point => `<li class="text-gray-700 font-normal">${point}</li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                `;
+            }
+            
+            const createLineOAPlaybook = (data) => {
+                const { playbook, coreFeatures } = data;
+                return `
+                <div id="line-oa" class="mb-16 pb-10 px-6 md:px-10" style="background-color: var(--background-light);">
+                    <h2 class="text-3xl md:text-4xl font-extrabold pt-8 mb-6 border-b pb-3 font-extrabold" style="color: var(--primary-dark); border-color: var(--gray-light);">模組三: <span style="color: var(--accent-blue);">LINE OA 寵物產業</span> 實戰 Playbook</h2>
+                    <p class="text-gray-700 mb-8 text-base md:text-lg border-b pb-4 font-bold">本模組上半部為「四大經營環節」的戰略心法，下半部則深入解析執行戰術所必需的「四大核心功能」，兼顧戰略與戰術，確保學習效果。</p>
+                    <div class="flex flex-wrap justify-center gap-3 mb-8 p-4 rounded-sm" style="background-color: var(--gray-light);">
+                        ${playbook.map((tab, index) => `
+                        <button data-tab-group="playbook-tabs" data-tab-target="#playbook-tab-${tab.id}" class="tab-button px-4 py-2 text-base md:text-lg font-extrabold transition duration-200 border-b-2 ${index === 0 ? 'active' : 'text-gray-700 border-transparent hover:bg-white'}">
+                            ${tab.icon} ${tab.name}
+                        </button>
+                        `).join('')}
+                    </div>
+                    ${playbook.map((tab, index) => `
+                    <div id="playbook-tab-${tab.id}" class="tab-content ${index === 0 ? 'active' : ''} p-6 rounded-sm border-2 mb-12" style="border-color: var(--accent-blue); background-color: var(--background-light);">
+                        <h3 class="text-2xl font-extrabold mb-6" style="color: var(--accent-blue);">${tab.icon} ${tab.name}: <span class="font-extrabold" style="color: var(--primary-dark);">${tab.strategy}</span></h3>
+                        <div class="flex flex-col gap-6">
+                            <div class="p-4 rounded-md border-l-4" style="background-color: var(--gray-light); border-color: var(--accent-green);"><h4 class='font-extrabold text-lg flex items-center mb-2' style="color: var(--primary-dark);"><span class="text-2xl mr-2">🎯</span> 策略核心與目標</h4><p class='text-gray-700 font-normal text-base'>${tab.goal}</p></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="p-4 rounded-md border-l-4" style="background-color: var(--gray-light); border-color: var(--accent-green);"><h4 class='font-extrabold text-lg flex items-center mb-2' style="color: var(--primary-dark);"><span class="text-2xl mr-2">🛠️</span> 關鍵工具應用</h4><p class='text-gray-700 font-normal text-base'><span class='font-bold' style="color: var(--accent-blue);">${tab.tools.join('、 ')}</span></p></div>
+                                <div class="p-4 rounded-md border-l-4" style="background-color: var(--gray-light); border-color: var(--accent-green);"><h4 class='font-extrabold text-lg flex items-center mb-2' style="color: var(--primary-dark);"><span class="text-2xl mr-2">💡</span> 在地化實戰案例</h4><ul class="space-y-2 text-gray-700 font-normal text-base">${Object.entries(tab.examples).map(([sector, text]) => `<li><strong style="color:var(--primary-dark);">${SECTOR_NAMES[sector] || sector}：</strong>${text}</li>`).join('')}</ul></div>
+                            </div>
+                            ${tab.id === 'engage' ? `<div class="p-4 rounded-md border-l-4" style="background-color: #FFFBEB; border-color: #F59E0B;"><h4 class='font-extrabold text-lg flex items-center mb-2' style="color: #B45309;"><span class="text-2xl mr-2">⚖️</span> 自動化與溫度的黃金比例</h4><p class='font-normal text-base' style="color: #78350F;">運用<strong class='font-bold'>「80/20法則」</strong>：讓<strong class='font-bold'>自動化回應與通知</strong>處理 80% 的例行預約與諮詢（如營業時間、價目表、美容預約提醒），將您寶貴的人力釋放出來，專注於 20% 需要<strong class='font-bold'>專業判斷與安撫飼主</strong>的關鍵互動上（如特殊皮膚狀況諮詢、寵物行為問題溝通）。</p></div>` : ''}
+                            <div class="p-4 rounded-md border-l-4" style="background-color: var(--gray-light); border-color: var(--accent-green);"><h4 class='font-extrabold text-lg flex items-center mb-2' style="color: var(--primary-dark);"><span class="text-2xl mr-2">🚀</span> 數據與進階應用</h4><p class='text-gray-700 text-base font-normal'>${tab.advanced}</p></div>
+                        </div>
+                    </div>
+                    `).join('')}
+                    <div class="mt-16">
+                        <h3 class="text-3xl font-extrabold mb-6 text-center border-t pt-10" style="color: var(--primary-dark); border-color: var(--gray-light);"><span style="color:var(--accent-blue);">四大基礎核心功能</span>深度解析</h3>
+                        <div class="flex flex-wrap justify-center gap-4 mb-8 p-4 rounded-lg shadow-md" style="background-color:var(--gray-light);">
+                            ${coreFeatures.map(feature => `<button data-scroll-to="${feature.id}" class="px-4 py-2 text-base font-extrabold transition duration-300 rounded-md flex items-center gap-2 bg-white hover:bg-blue-100 border-2 border-blue-200 hover:border-blue-400" style="color:var(--accent-blue);">${feature.icon}${feature.title.split('：')[0]}</button>`).join('')}
+                        </div>
+                        <div class="space-y-4">
+                            ${coreFeatures.map(feature => `
+                            <div id="${feature.id}" class="rounded-lg shadow-lg border-l-4 overflow-hidden" style="background-color: var(--background-light); border-color: var(--accent-green);">
+                               <button data-accordion-toggle="feature-${feature.id}" class="accordion-button w-full p-4 flex justify-between items-center text-left">
+                                   <h4 class="text-2xl font-extrabold flex items-center" style="color: var(--primary-dark);"><span class="text-3xl mr-3">${feature.icon}</span> ${feature.title}</h4>
+                                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" style="color: var(--accent-blue);"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                               </button>
+                               <div id="feature-${feature.id}" class="accordion-content">
+                                    <div class="px-4 pb-4">
+                                        <p class="text-base font-bold mb-4" style="color: var(--gray-dark);">${feature.description}</p>
+                                        <div class="space-y-3">${feature.points.map(point => `<div class="p-3 border-t" style="border-color: var(--gray-light);"><h5 class="font-extrabold text-lg mb-1" style="color:var(--accent-blue);">${point.title}</h5><p class="text-gray-700 font-normal text-base">${point.content}</p></div>`).join('')}</div>
+                                        ${feature.id === 'rich-menu' && feature.richMenuExamples ? `
+                                        <div class="mt-4 pt-4 border-t" style="border-color:var(--gray-light);">
+                                            <h5 class="font-extrabold text-lg mb-4 text-center" style="color:var(--primary-dark);">【圖文選單設計範例】</h5>
+                                            <div class="flex flex-col md:flex-row gap-6">
+                                                ${feature.richMenuExamples.map(ex => `
+                                                <div class="flex-1 p-4 rounded-lg shadow-inner" style="background-color:var(--gray-light);">
+                                                    <h5 class="font-extrabold text-lg mb-2 text-center" style="color:var(--accent-blue);">${ex.title}</h5>
+                                                    <p class="text-sm font-normal text-center mb-4" style="color:var(--gray-dark);">${ex.description}</p>
+                                                    <ul class="list-none space-y-2 mb-4 text-sm">${ex.buttons.map(btn => `<li class="flex items-start text-gray-700 font-normal border-t pt-2" style="border-color:var(--gray-medium);"><span class="font-extrabold w-28 flex-shrink-0" style="color:var(--primary-dark);">${btn.label}:</span> <span class="pl-2">${btn.purpose}</span></li>`).join('')}</ul>
+                                                    <div class="grid grid-cols-3 gap-1 border-2 rounded-md p-1 bg-gray-400" style="border-color:var(--gray-medium);">${ex.buttons.map(btn => `<div class="flex flex-col items-center justify-center text-center p-2 h-20 rounded-sm cursor-pointer transition-colors hover:bg-gray-200" style="background-color:var(--background-light);"><span class="text-2xl mb-1">${btn.icon}</span><span class="text-xs font-bold" style="color:var(--primary-dark);">${btn.label}</span></div>`).join('')}</div>
+                                                </div>`).join('')}
+                                            </div>
+                                        </div>` : ''}
+                                        ${feature.id === 'keyword-reply' && feature.keywordExamples ? `
+                                        <div class="mt-4 pt-4 border-t" style="border-color:var(--gray-light);">
+                                            <h5 class="font-extrabold text-lg mb-4 text-center" style="color:var(--primary-dark);">【關鍵字與回應訊息實戰範例】</h5>
+                                            <div class="space-y-4">
+                                                ${feature.keywordExamples.map(ex => `<div class="p-4 rounded-md shadow-sm border" style="background-color:var(--gray-light); border-color:var(--gray-medium);"><p class="font-extrabold text-base mb-2" style="color:var(--accent-blue);">${ex.category}</p><p class="text-sm font-bold mb-1" style="color:var(--primary-dark);">觸發關鍵字 (可設多組):</p><div class="flex flex-wrap gap-2 mb-3">${ex.keywords.map(kw => `<code class="text-xs px-2 py-1 bg-gray-200 rounded">${kw}</code>`).join('')}</div><p class="text-sm font-bold mb-1" style="color:var(--primary-dark);">建議自動回應訊息:</p><div class="text-sm p-3 bg-white rounded whitespace-pre-wrap font-normal" style="font-family: monospace; color: var(--primary-dark);">${ex.response}</div></div>`).join('')}
+                                            </div>
+                                        </div>` : ''}
+                                        ${feature.id === 'coupon-design' && feature.couponExamples ? `
+                                        <div class="mt-4 pt-4 border-t" style="border-color:var(--gray-light);">
+                                            <h5 class="font-extrabold text-lg mb-4 text-center" style="color:var(--primary-dark);">【四種策略券型設計範例】</h5>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                ${feature.couponExamples.map(ex => `<div class="p-4 rounded-lg shadow-inner flex flex-col items-center text-center border-t-4" style="background-color:var(--gray-light); border-color:${ex.color || 'var(--accent-green)'};"><span class="text-4xl mb-2">${ex.icon}</span><p class="font-extrabold text-lg" style="color:var(--accent-blue);">${ex.title}</p><p class="font-bold text-base my-2" style="color:var(--primary-dark);">${ex.description}</p><p class="text-sm font-normal text-gray-600 flex-grow">${ex.details}</p></div>`).join('')}
+                                            </div>
+                                        </div>` : ''}
+                                    </div>
+                                </div>
+                            </div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                `;
+            }
+            
+             const createPracticalExercise = ({ id, icon, title, description, steps }) => `
+                <div id="${id}" class="my-16 px-6 md:px-10">
+                    <div class="p-6 rounded-lg shadow-lg border-2" style="background-color: #EFF6FF; border-color: var(--accent-blue);">
+                        <h3 class="text-2xl font-extrabold mb-3 flex items-center" style="color: var(--accent-blue);"><span class="text-3xl mr-3">${icon}</span>${title}</h3>
+                        <p class="text-base font-normal mb-6" style="color: var(--gray-dark);">${description}</p>
+                        <div class="space-y-4">
+                            ${steps.map((step, index) => `
+                            <div class="flex items-start p-4 rounded-md" style="background-color: var(--background-light);">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mr-4" style="background-color: var(--accent-blue); color: white;"><span class="font-extrabold">${index + 1}</span></div>
+                                <p class="flex-1 text-base font-normal" style="color: var(--primary-dark);">${step}</p>
+                            </div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const createCaseStudyLaundry = () => {
+                const successPillars = [
+                    { icon: '❤️', title: '故事行銷：賦予舊衣「新生命」', description: '核心不在於宣傳洗衣技術，而在於分享「被遺忘衣物的故事」。透過孫子的創意，將阿公阿嬤穿上被客人遺忘多年的舊衣，搭配懷舊風格的場景，每一張照片都在訴說一個獨特的歲月故事，創造出強烈的情感連結。' },
+                    { icon: '📸', title: '視覺策略：反差萌的「時尚大片」', description: '「萬秀洗衣店」的 Instagram 視覺風格獨樹一格。利用洗衣店的日常場景（洗衣機、衣架），與兩位年過八旬的素人模特兒，創造出強烈的「反差萌」時尚感。這種真實而不造作的風格，正是它在眾多網紅中脫穎而出的關鍵。' },
+                    { icon: '👑', title: '社群經營：「讓愛延續」的公益連結', description: '在爆紅之後，「萬秀洗衣店」並未走向商業化，而是發起了「#Rediscover」活動，鼓勵大家重新發現舊衣的價值，並與公益團體合作，將被遺忘的衣物捐給需要的人。這一步成功地將網路聲量轉化為具有深遠意義的品牌價值。' }
+                ];
+                const evolutionSteps = [
+                    { title: '品牌 IP 化', description: '「萬秀」不再只是一間洗衣店，而是一個代表「念舊、惜物、時尚」的文化符號 (IP)。', image: CASE_STUDY_WANSHO_GRID_IMAGE, alt: '萬秀品牌' },
+                    { title: '跨界聯名與策展', description: '與時尚品牌、誠品書店等進行跨界合作，舉辦線下展覽，將品牌影響力從線上延伸到線下，創造了更多元的商業可能性。', image: CASE_STUDY_WANSHO_EVOLUTION_IMAGE, alt: '萬秀跨界合作' },
+                ];
+                const keyTakeaways = [
+                    "<strong>找到你的「情感連結點」：</strong> 任何產業都能找到與顧客的情感連結。寵物產業的核心是愛與信任，思考你的服務中，哪個環節最能體現你對毛孩的愛？這就是你最好的故事。",
+                    "<strong>讓顧客「看見」你的專業：</strong> 美容、安親的過程對飼主來說是個黑盒子。「萬秀」將洗衣幕後變成舞台；您也可以善用 LINE Voom 或私訊，分享毛孩的即時動態，將服務過程透明化，極大化飼主的安心感。",
+                    "<strong>從 B2C 走向 C2B (社群共創)：</strong> 不要只單向地發布內容。「萬秀」透過社群了解年輕人對永續時尚的看法；您也可以透過 LINE 社群，聆聽飼主們的煩惱，讓他們的需求，成為你下一個熱門服務的開發靈感。"
+                ];
+                return `
+                <div id="case-study" class="mb-16 pb-10 px-6 md:px-10" style="background-color: var(--background-light);">
+                    <h2 class="text-3xl md:text-4xl font-extrabold pt-8 mb-6 border-b pb-3 font-extrabold" style="color: var(--primary-dark); border-color: var(--gray-light);">跨界案例深度啟發: <span style="color: var(--accent-blue);">萬秀洗衣店</span></h2>
+                    <p class="text-gray-700 mb-8 text-base md:text-lg border-b pb-4 font-bold">在探討寵物產業的行銷策略之前，讓我們先看一個來自完全不同產業，卻用「溫度」與「同理心」引爆社群的傳奇案例。「萬秀洗衣店」的成功，完美印證了「情感」與「信任」是所有在地服務業行銷的共通核心，其心法完全可以應用於寵物產業。</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-12">
+                        <div class="lg:col-span-2"><img src="${CASE_STUDY_WANSHO_HERO_IMAGE}" alt="萬秀洗衣店" class="w-full h-auto object-cover rounded-lg shadow-xl border-4" style="border-color: var(--accent-blue);"></div>
+                        <div class="lg:col-span-3 flex flex-col justify-center"><h3 class="text-2xl font-extrabold mb-4" style="color:var(--primary-dark);">從一間 70 年老店到全球時尚焦點</h3><p class="text-gray-700 text-base font-normal space-y-3">一個再平凡不過的開始：后里鄉下一間經營了 70 年的傳統洗衣店，面臨被時代遺忘的困境。<br>一個充滿創意的轉捩點：孫子張瑞夫不忍看阿公阿嬤無聊，讓兩位老人家穿上客人遺忘的舊衣，拍下一系列時尚照片上傳 Instagram。<br>一個意想不到的結果：這種充滿故事與溫度的內容，迅速引爆全球媒體關注，從 BBC 到紐約時報爭相報導，讓一間鄉下小店，成為國際級的文化現象。</p></div>
+                    </div>
+                    <div><h3 class="text-2xl font-extrabold mb-6 text-center" style="color: var(--primary-dark);">成功的三大基石：故事、視覺與社群</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">${successPillars.map(pillar => `<div class="p-6 rounded-lg shadow-lg border-l-4" style="background-color: var(--gray-light); border-color: var(--accent-green);"><h4 class="text-xl font-extrabold mb-2 flex items-center" style="color: var(--accent-blue);"><span class="text-3xl mr-2">${pillar.icon}</span> ${pillar.title}</h4><p class="text-base font-normal text-gray-700">${pillar.description}</p></div>`).join('')}</div></div>
+                    <div><h3 class="text-2xl font-extrabold mb-6 text-center pt-8 border-t" style="color: var(--primary-dark); border-color: var(--gray-light);">從爆紅到永續：品牌的進化之路</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">${evolutionSteps.map(step => `<div class="flex flex-col items-center text-center"><img src="${step.image}" alt="${step.alt}" class="w-full h-auto object-cover rounded-lg shadow-lg border mb-4"><h4 class="text-xl font-extrabold mb-2" style="color:var(--accent-blue);">${step.title}</h4><p class="text-base font-normal text-gray-700">${step.description}</p></div>`).join('')}</div></div>
+                    <div><h3 class="text-2xl font-extrabold mb-6 text-center pt-8 border-t" style="color: var(--primary-dark); border-color: var(--gray-light);"><span class="text-3xl mr-2">💡</span>給所有寵物產業老闆的<strong class="font-extrabold">跨界啟示</strong></h3><div class="p-6 rounded-lg shadow-inner border-2" style="background-color:#EFF6FF; border-color:var(--accent-blue);"><ul class="list-disc list-inside space-y-3 text-base text-gray-700 font-normal">${keyTakeaways.map(takeaway => `<li>${takeaway}</li>`).join('')}</ul></div></div>
+                </div>
+                `;
+            }
+
+            const createAIToolbox = (data) => {
+                const { aiTools, promptFramework, imagePromptingFramework, imageEditingFramework, aiRisks, exercises } = data;
+                return `
+                <div id="ai-toolbox" class="mb-16 pb-10 px-6 md:px-10" style="background-color: var(--background-light);">
+                    <h2 class="text-3xl md:text-4xl font-extrabold pt-8 mb-6 border-b pb-3 font-extrabold" style="color: var(--primary-dark); border-color: var(--gray-light);">模組四: <span style="color: var(--accent-blue);">AI 賦能寵物產業</span>內容產製</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 pb-8 border-b" style="border-color:var(--gray-light);">
+                        <div><h4 class="font-extrabold text-xl mb-2 flex items-center" style="color:var(--accent-blue);"><span class="text-2xl mr-2">🚀</span> 生成式AI的崛起：從助理到創意夥伴</h4><p class="text-gray-700 font-normal text-base">生成式 AI 已不再是遙不可及的科技名詞。對於資源有限的寵物店家而言，這代表著一個前所未有的機會：您不再需要龐大的行銷團隊，因為 AI 就是您 24 小時不打烊的文案師、設計師與策略師，協助您解決內容產製的瓶頸。</p></div>
+                        <div><h4 class="font-extrabold text-xl mb-2 flex items-center" style="color:var(--accent-green);"><span class="text-2xl mr-2">🤝</span> AI 與 LINE OA 的完美結合：解決內容的最終瓶頸</h4><p class="text-gray-700 font-normal text-base">如果說 LINE OA 為您打造了一個珍貴的「在地私域流量池」，那麼生成式 AI 就是注入這個池子的「源頭活水」。過去店家的困境是：「我辛苦招募了毛爸媽好友，卻不知道該發什麼內容？」AI 能幫助您源源不絕地產出高品質、在地化的內容，用以教育飼主、建立信任、促進消費。</p></div>
+                    </div>
+                    <p class="text-gray-700 mb-8 text-base md:text-lg font-bold">接下來，我們將動手實作，活用 TONY 老師的實戰心法，學習如何駕馭這位強大的 AI 夥伴，高效產出專業級的行銷內容。</p>
+                    <div class="w-full h-auto mb-10 rounded-md overflow-hidden shadow-lg border" style="border-color: var(--gray-light);"><img src="${AI_TOOLBOX_IMAGE}" alt="AI 賦能寵物產業示意圖" class="w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/00529B/FFFFFF?text=AI賦能寵物產業';"></div>
+                    <div class="space-y-4 mb-12">
+                        ${aiTools.map((category, index) => `
+                        <div class="rounded-lg shadow-lg border-l-4 overflow-hidden" style="background-color: var(--background-light); border-color: var(--accent-blue);">
+                            <button data-accordion-toggle="ai-cat-${index}" class="accordion-button w-full p-4 flex justify-between items-center text-left">
+                                <h4 class="text-2xl font-extrabold flex items-center" style="color: var(--primary-dark);"><span class="text-3xl mr-3">${category.icon}</span> ${category.category}</h4>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" style="color: var(--accent-blue);"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                            </button>
+                            <div id="ai-cat-${index}" class="accordion-content"><div class="px-4 pb-4"><div class="space-y-4">
+                                ${category.tools.map(tool => `<div class="p-4 border-t" style="border-color:var(--gray-light);"><h5 class="font-extrabold text-lg mb-1" style="color:var(--accent-blue);">${tool.name}</h5><p class="text-gray-700 font-normal text-base mb-2">${tool.description}</p><p class="text-sm p-3 rounded-md" style="background-color:var(--gray-light);">${tool.lineOaApplication}</p></div>`).join('')}
+                            </div></div></div>
+                        </div>`).join('')}
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-4 mt-16 flex items-center border-t pt-10" style="color: var(--primary-dark); border-color: var(--gray-light);"><span class="text-3xl mr-2 font-extrabold" style="color: var(--accent-blue);">💡</span> 與 AI 溝通的<strong class="font-extrabold">核心心法</strong> (文本生成)</h3>
+                    <p class="text-gray-700 mb-6 text-base md:text-lg font-bold">學會對 AI「下達指令」的藝術。掌握 TONY 老師獨創的 Prompt 框架，確保 AI 能精準產出您腦中的完美內容。</p>
+                    
+                    <!-- Prompt Framework -->
+                    ${createPromptFramework(promptFramework)}
+                    
+                    ${createPracticalExercise(exercises.textPrompt)}
+                    
+                    <div class="w-full h-auto mt-16 pt-10 border-t rounded-md overflow-hidden" style="border-color: var(--gray-light);"><img src="${AI_IMAGE_GENERATION_INTRO_IMAGE}" alt="AI 圖像生成示意圖" class="w-full h-auto object-cover rounded-lg shadow-xl border"></div>
+                    
+                    <!-- Image Prompting Framework -->
+                    ${createImagePromptingFramework(imagePromptingFramework)}
+                    
+                    <!-- Image Editing Framework -->
+                    ${createImageEditingFramework(imageEditingFramework)}
+                    
+                    ${createPracticalExercise(exercises.imagePrompt)}
+                    
+                    <div class='mt-12'>
+                        <h3 class="text-2xl font-extrabold mb-6 flex items-center justify-center" style="color: var(--primary-dark);"><span class="text-3xl mr-2 font-extrabold" style="color: var(--warn-red);">⚠️</span> AI的雙面刃：<strong class="font-extrabold">風險與道德考量</strong></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            ${aiRisks.map(risk => `<div class="p-4 rounded-lg border-l-4" style="background-color: #FFF1F2; border-color: var(--warn-red);"><h4 class='font-extrabold text-lg flex items-center mb-2' style="color: #991B1B;">${risk.title}</h4><p class='text-base font-normal' style="color: #7F1D1D;">${risk.description}</p></div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                `;
+            }
+            
+            const createPromptFramework = (framework) => {
+                const basicStep = framework[0];
+                const advancedSteps = framework.slice(1);
+                return `
+                <div>
+                    <div class="p-6 rounded-sm border-2 mb-8 shadow-inner" style="border-color: var(--accent-blue); background-color: var(--background-light);">
+                        <h4 class="text-2xl font-extrabold mb-2 flex items-center" style="color: var(--accent-blue);"><span class="text-3xl mr-3 font-extrabold">${basicStep.icon}</span> ${basicStep.title}</h4>
+                        <p class='font-bold text-lg mb-4' style="color: var(--primary-dark);">${basicStep.subtitle}</p>
+                        <p class="font-normal text-gray-700 mb-4">${basicStep.description}</p>
+                        <ul class="space-y-3">
+                            ${basicStep.elements.map(el => `
+                            <li class="p-3 border-l-4" style="background-color: ${el.name.includes("背景資料") ? '#E0F2FE' : (el.name.includes("審核") ? '#FEF9C3' : 'var(--gray-light)')}; border-color: ${el.name.includes("背景資料") ? '#3B82F6' : (el.name.includes("審核") ? '#FBBF24' : 'var(--accent-green)')};">
+                                <span class="font-extrabold block" style="color: var(--primary-dark);">${el.name}</span>
+                                <span class="font-normal text-gray-700">${el.detail}</span>
+                                ${el.imgSrc ? `<div class="mt-4"><img src="${el.imgSrc}" alt="AI Context Illustration" class="w-full h-auto rounded-lg shadow-md border"></div>` : ''}
+                            </li>`).join('')}
+                        </ul>
+                    </div>
+                    ${advancedSteps.length > 0 ? `
+                    <>
+                        <h4 class="text-xl font-extrabold mb-4 border-t pt-6" style="color: var(--primary-dark); border-color: var(--gray-light);">進階對話與優化技巧 (多輪對話)：</h4>
+                        <div class="space-y-4">
+                            ${advancedSteps.map((step, index) => `
+                            <div class="border-l-4 shadow-md" style="border-color: var(--accent-blue);">
+                                <button data-accordion-toggle="adv-step-${index}" class="accordion-button flex justify-between items-center w-full p-4 transition-colors" style="background-color: var(--background-light);">
+                                    <span class="text-xl font-extrabold flex items-center text-left" style="color: var(--primary-dark);"><span class="text-3xl mr-3 font-mono font-extrabold" style="color: var(--accent-blue);">${step.icon}</span> ${step.title}</span>
+                                    <span class="text-2xl font-extrabold flex-shrink-0 ml-4 accordion-icon" style="color: var(--accent-blue);">+</span>
+                                </button>
+                                <div id="adv-step-${index}" class="accordion-content">
+                                   <div class="p-4 text-gray-700 text-base md:text-lg bg-white border-t border-gray-300">
+                                       <p class='font-extrabold mb-2' style="color: var(--primary-dark);">${step.subtitle}</p>
+                                       <p class="font-normal">${step.description}</p>
+                                   </div>
+                                </div>
+                            </div>`).join('')}
+                        </div>
+                    </>` : ''}
+                </div>
+                `;
+            }
+            
+            const createImagePromptingFramework = (framework) => `
+                 <div class="mb-12 mt-16 border-t pt-10" style="border-color:var(--gray-light);">
+                    <h3 class="text-2xl font-extrabold mb-4 mt-8 flex items-center" style="color: var(--primary-dark);"><span class="text-3xl mr-2 font-extrabold" style="color: var(--accent-green);">🖼️</span> ${framework.title}</h3>
+                    <p class="text-gray-700 mb-6 text-base md:text-lg font-bold">${framework.description}</p>
+                    <div class="p-6 rounded-lg shadow-lg border-l-4 mb-8" style="background-color: var(--background-light); border-color: var(--accent-blue);">
+                        <h4 class="text-xl font-extrabold mb-3" style="color: var(--accent-blue);">${framework.foundation.title}</h4>
+                        <p class="text-gray-700 mb-4 font-normal">${framework.foundation.description}</p>
+                        <div class="flex flex-col md:flex-row gap-4">${framework.foundation.elements.map(el => `<div class="flex-1 p-3 rounded-md" style="background-color:var(--gray-light);"><span class="font-extrabold block text-lg" style="color: var(--primary-dark);">${el.name}</span><span class="font-normal text-sm text-gray-600">${el.detail}</span></div>`).join('')}</div>
+                        <div class="w-full h-auto my-6 rounded-md overflow-hidden shadow-lg border"><img src="${IMAGE_GEN_BASIC_EXAMPLE}" alt="基礎結構示意圖" class="w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x400/CCCCCC/FFFFFF?text=基礎圖像生成範例';"></div>
+                    </div>
+                     <div class="p-6 rounded-lg shadow-lg border-l-4" style="background-color:var(--background-light); border-color:var(--accent-blue);">
+                        <h4 class="text-xl font-extrabold mb-3" style="color: var(--accent-blue);">${framework.advanced.title}</h4>
+                        <p class="text-gray-700 mb-4 font-normal">${framework.advanced.description}</p>
+                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${framework.advanced.elements.map(el => `<div class="p-4 rounded-md border-t-4" style="background-color:var(--gray-light); border-color:var(--accent-green);"><span class="font-extrabold block text-lg mb-1" style="color: var(--primary-dark);">${el.name}</span><span class="font-normal text-sm text-gray-600 mb-2">${el.description}</span><code class="text-xs p-2 bg-gray-200 rounded block whitespace-pre-wrap">${el.example}</code></div>`).join('')}
+                        </div>
+                         <div class="w-full h-auto my-6 rounded-md overflow-hidden shadow-lg border"><img src="${IMAGE_GEN_ADVANCED_EXAMPLE}" alt="進階技法示意圖" class="w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x400/CCCCCC/FFFFFF?text=進階圖像生成範例';"></div>
+                    </div>
+                </div>
+            `;
+            
+            const createImageEditingFramework = (framework) => `
+                <div class="mb-12 mt-16 border-t pt-10" style="border-color:var(--gray-light);">
+                    <h3 class="text-2xl font-extrabold mb-4 mt-8 flex items-center" style="color: var(--primary-dark);"><span class="text-3xl mr-2 font-extrabold" style="color: var(--accent-green);">${framework.icon}</span> ${framework.title}</h3>
+                    <p class="text-gray-700 mb-6 text-base md:text-lg font-bold">${framework.description}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        ${framework.points.map(point => `<div class="p-4 rounded-lg shadow-md border-l-4" style="background-color:var(--gray-light); border-color:var(--accent-blue);"><h5 class="font-extrabold text-lg mb-2" style="color:var(--accent-blue);">${point.title}</h5><p class="text-sm font-normal text-gray-700">${point.content}</p></div>`).join('')}
+                    </div>
+                </div>
+            `;
+            
+            const createMasterMindset = (mindsets) => `
+                <div id="mindset" class="mb-16 pb-10 px-6 md:px-10" style="background-color: var(--background-light);">
+                    <h2 class="text-3xl md:text-4xl font-extrabold pt-8 mb-6 border-b pb-3 font-extrabold" style="color: var(--primary-dark); border-color: var(--gray-light);">模組五: <span style="color: var(--accent-blue);">行銷大師</span>心法與策略高度</h2>
+                    <p class="text-gray-700 mb-8 text-base md:text-lg border-b pb-4 font-bold">工具終將改變，但商業的底層 logique 與人性洞察永恆不變。本章節將帶您回歸行銷的本質，確保您的數位策略不失溫度與價值。</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${mindsets.map(mindset => `
+                        <div class="p-6 shadow-lg transition-all duration-300 border-t-4 hover:scale-105 hover:shadow-xl" style="background-color: var(--gray-light); border-color: var(--accent-blue);">
+                            <h3 class="text-xl font-bold mb-3" style="color: var(--primary-dark);"><span style="color: var(--accent-blue);">“</span>${mindset.quote}</h3>
+                            <p class="mt-4 text-base font-bold text-right" style="color: var(--accent-blue);">—— ${mindset.author}</p>
+                        </div>`).join('')}
+                    </div>
+                </div>
+            `;
+            
+            const createAppendix = (data) => {
+                const { tools, framework } = data;
+                const groupedTools = tools.reduce((acc, tool) => {
+                    if (!acc[tool.category]) acc[tool.category] = [];
+                    acc[tool.category].push(tool);
+                    return acc;
+                }, {});
+                
+                return `
+                <div id="appendix" class="mb-16 pb-10 px-6 md:px-10" style="background-color: var(--background-light);">
+                    <h2 class="text-3xl md:text-4xl font-extrabold pt-8 mb-6 border-b pb-3 font-extrabold" style="color: var(--primary-dark); border-color: var(--gray-light);">附錄</h2>
+                    <div class="mb-12">
+                        <h3 class="text-2xl font-extrabold mb-4" style="color:var(--accent-blue);">附錄一: TONY 老師常用生成式 AI 工具列表</h3>
+                        <p class="text-gray-700 mb-8 text-base font-normal">工欲善其事，必先利其器。這份列表彙整了 TONY 老師在多年實戰中，親身驗證、最常使用的 AI 工具，希望能幫助您在數位行銷的道路上，如虎添翼。</p>
+                        <div class="overflow-x-auto shadow-lg rounded-lg border" style="border-color:var(--gray-medium);">
+                            <table class="min-w-full divide-y divide-gray-200 table-fixed">
+                                <thead style="background-color:var(--accent-blue);"><tr>
+                                    <th scope="col" class="w-[18%] px-4 py-3 text-left text-sm font-extrabold text-white uppercase tracking-wider">類別</th>
+                                    <th scope="col" class="w-[22%] px-4 py-3 text-left text-sm font-extrabold text-white uppercase tracking-wider">工具名稱</th>
+                                    <th scope="col" class="w-[30%] px-4 py-3 text-left text-sm font-extrabold text-white uppercase tracking-wider">核心用途</th>
+                                    <th scope="col" class="w-[30%] px-4 py-3 text-left text-sm font-extrabold text-white uppercase tracking-wider">典型使用時機</th>
+                                </tr></thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                ${Object.entries(groupedTools).map(([category, toolsInCategory]) => 
+                                    toolsInCategory.map((tool, toolIndex) => `
+                                    <tr class="hover:bg-gray-50">
+                                        ${toolIndex === 0 ? `<td rowspan="${toolsInCategory.length}" class="px-4 py-4 align-top whitespace-nowrap font-extrabold border-r" style="color:var(--accent-blue); border-color:var(--gray-medium);">${category}</td>` : ''}
+                                        <td class="px-4 py-4 align-top font-bold" style="color:var(--primary-dark); word-break: break-all;">${tool.toolName}</td>
+                                        <td class="px-4 py-4 align-top text-sm text-gray-700 font-normal">${tool.coreUse}</td>
+                                        <td class="px-4 py-4 align-top text-sm text-gray-700 font-normal">${tool.typicalUseCase}</td>
+                                    </tr>`).join('')
+                                ).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-extrabold mb-4 pt-8 border-t" style="color:var(--accent-blue); border-color:var(--gray-light);">${framework.title}</h3>
+                        <p class="text-gray-700 mb-8 text-base font-normal">${framework.description}</p>
+                        <div class="w-full h-auto mb-8 rounded-md overflow-hidden shadow-lg border"><img src="${framework.imageUrl}" alt="TONY 老師的 AI 五象限" class="w-full h-auto object-cover"></div>
+                        <div class="space-y-4">
+                        ${framework.quadrants.map((q, index) => `
+                            <div class="rounded-lg shadow-lg border-l-4 overflow-hidden" style="background-color:var(--gray-light); border-color:var(--accent-green);">
+                                <button data-accordion-toggle="quadrant-${index}" class="accordion-button w-full p-4 flex justify-between items-center text-left">
+                                    <h4 class="text-xl font-extrabold" style="color:var(--primary-dark);">${q.symbol} (${q.title})</h4>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" style="color: var(--accent-blue);"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                                </button>
+                                <div id="quadrant-${index}" class="accordion-content"><div class="px-4 pb-4">
+                                    <p class="text-base font-bold mb-2" style="color:var(--accent-blue);">核心：${q.core}</p>
+                                    <p class="text-base font-normal mb-3 text-gray-700">${q.explanation}</p>
+                                    <p class="text-sm p-3 rounded-md" style="background-color:var(--background-light);"><strong>寵物產業應用：</strong>${q.application}</p>
+                                </div></div>
+                            </div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                `;
+            }
+
+            // --- 渲染與事件綁定 ---
+
+            const navContainer = document.getElementById('nav-buttons');
+            const contentContainer = document.getElementById('content-sections');
+            
+            // 生成導覽按鈕
+            courseData.sections.forEach(section => {
+                const button = document.createElement('button');
+                button.dataset.scrollTo = section.id;
+                button.className = "text-sm md:text-base font-bold px-3 py-1 rounded-sm text-white hover:text-white transition-colors shadow-md border flex-shrink-0";
+                button.style.backgroundColor = 'transparent';
+                button.style.borderColor = 'var(--accent-green)';
+                button.style.color = 'var(--accent-green)';
+                button.textContent = section.name;
+                button.onmouseenter = () => button.style.backgroundColor = 'var(--accent-blue)';
+                button.onmouseleave = () => button.style.backgroundColor = 'transparent';
+                navContainer.appendChild(button);
+            });
+            
+            // 順序渲染所有內容
+            contentContainer.innerHTML = `
+                ${createPreCourseFocus(courseData.preCourseQuestions)}
+                ${createInstructorAndIntro(courseData.bio)}
+                ${createCopyrightNotice(courseData.copyrightNotice)}
+                ${createMarketTrend(courseData.petIndustryFocus)}
+                ${createLineOAPlaybook({ playbook: courseData.linePlaybook, coreFeatures: courseData.lineOACoreFeatures })}
+                ${createPracticalExercise(courseData.practicalExercises.lineOa)}
+                ${createCaseStudyLaundry()}
+                ${createAIToolbox({
+                    aiTools: courseData.aiTools,
+                    promptFramework: courseData.promptFramework,
+                    imagePromptingFramework: courseData.imagePromptingFramework,
+                    imageEditingFramework: courseData.imageEditingFramework,
+                    aiRisks: courseData.aiRisks,
+                    exercises: {
+                        textPrompt: courseData.practicalExercises.textPrompt,
+                        imagePrompt: courseData.practicalExercises.imagePrompt
+                    }
+                })}
+                ${createMasterMindset(courseData.masterMindset)}
+                ${createAppendix({ tools: courseData.aiToolListData, framework: courseData.aiFiveQuadrants })}
+            `;
+
+            // --- 全域事件監聽 ---
+
+            document.body.addEventListener('click', function(e) {
+                // 滾動到區塊
+                const scrollButton = e.target.closest('[data-scroll-to]');
+                if (scrollButton) {
+                    e.preventDefault();
+                    const targetId = scrollButton.dataset.scrollTo;
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+
+                // 手風琴 (Accordion)
+                const accordionButton = e.target.closest('.accordion-button');
+                if (accordionButton) {
+                    const targetId = accordionButton.dataset.accordionToggle;
+                    const content = document.getElementById(targetId);
+                    const icon = accordionButton.querySelector('svg, .accordion-icon');
+                    if (content) {
+                        content.classList.toggle('open');
+                         // 根據 open class 調整樣式
+                        if (content.classList.contains('open')) {
+                            content.style.paddingTop = '1rem';
+                            content.style.paddingBottom = '1rem';
+                        } else {
+                            content.style.paddingTop = '0';
+                            content.style.paddingBottom = '0';
+                        }
+                    }
+                    if (icon) {
+                        icon.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+                        if (icon.classList.contains('accordion-icon')) {
+                            icon.textContent = content.classList.contains('open') ? '−' : '+';
+                        }
+                    }
+                }
+                
+                // 頁籤 (Tabs)
+                const tabButton = e.target.closest('.tab-button');
+                if(tabButton) {
+                    const tabGroup = tabButton.dataset.tabGroup;
+                    const targetId = tabButton.dataset.tabTarget;
+                    
+                    // 處理按鈕樣式
+                    document.querySelectorAll(`[data-tab-group="${tabGroup}"]`).forEach(btn => {
+                        btn.classList.remove('active');
+                        btn.style.backgroundColor = 'var(--background-light)';
+                        btn.style.color = 'var(--primary-dark)';
+                        if (tabGroup === "playbook-tabs") {
+                           btn.style.boxShadow = 'none';
+                        }
+                    });
+                    tabButton.classList.add('active');
+                    tabButton.style.backgroundColor = 'var(--accent-blue)';
+                    tabButton.style.color = 'white';
+                    if (tabGroup === "playbook-tabs") {
+                       tabButton.style.boxShadow = `0 4px 6px -1px rgba(0, 82, 155, 0.2)`;
+                    }
+
+                    
+                    // 處理內容顯示
+                    const parentContainer = tabButton.closest('div').nextElementSibling;
+                    parentContainer.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.querySelector(targetId).classList.add('active');
+                }
+            });
+
+            // 初始化第一個頁籤的樣式
+            document.querySelectorAll('[data-tab-group]').forEach(btn => {
+                if (btn.classList.contains('active')) {
+                     btn.style.backgroundColor = 'var(--accent-blue)';
+                     btn.style.color = 'white';
+                     if (btn.dataset.tabGroup === "playbook-tabs") {
+                       btn.style.boxShadow = `0 4px 6px -1px rgba(0, 82, 155, 0.2)`;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
